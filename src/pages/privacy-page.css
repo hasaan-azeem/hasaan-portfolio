@@ -1,0 +1,135 @@
+.privacy-page {
+  padding: 1px 0 110px;
+  color: #171717;
+  font-family: var(--at-ff-body, "DM Sans", sans-serif);
+}
+
+.privacy-page .tbc {
+  margin: 0 0 60px;
+}
+
+.privacy-hero {
+  padding-bottom: clamp(44px, 7vw, 88px);
+  border-bottom: 1px solid #dededc;
+}
+
+.privacy-eyebrow,
+.privacy-section__number {
+  color: #e74b1b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.privacy-hero h1 {
+  max-width: 900px;
+  margin: 16px 0 20px;
+  font-size: clamp(48px, 9vw, 112px);
+  font-weight: 500;
+  letter-spacing: -.075em;
+  line-height: .95;
+}
+
+.privacy-hero__intro {
+  max-width: 600px;
+  margin: 0;
+  color: #555;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.65;
+}
+
+.privacy-updated {
+  margin: 24px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.privacy-content {
+  max-width: 1030px;
+}
+
+.privacy-section {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 20px;
+  padding: 38px 0;
+  border-bottom: 1px solid #e6e6e4;
+}
+
+.privacy-section__number {
+  padding-top: 8px;
+}
+
+.privacy-section__body h2 {
+  margin: 0 0 14px;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.privacy-section__copy {
+  max-width: 760px;
+  color: #5d5d5b;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.privacy-section__copy p {
+  margin: 0 0 14px;
+}
+
+.privacy-section__copy p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-section__copy a,
+.privacy-contact a {
+  color: #171717;
+  text-decoration: underline;
+  text-decoration-color: #e74b1b;
+  text-underline-offset: 4px;
+}
+
+.privacy-contact {
+  margin-top: 48px;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid #dededc;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.privacy-contact p {
+  margin: 12px 0 8px;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -.04em;
+}
+
+.privacy-contact a {
+  font-size: 15px;
+}
+
+@media (max-width: 575px) {
+  .privacy-page {
+    padding-bottom: 72px;
+  }
+
+  .privacy-page .tbc {
+    margin-bottom: 42px;
+  }
+
+  .privacy-section {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 28px 0;
+  }
+
+  .privacy-section__number {
+    padding-top: 0;
+  }
+
+  .privacy-section__copy {
+    font-size: 15px;
+  }
+}

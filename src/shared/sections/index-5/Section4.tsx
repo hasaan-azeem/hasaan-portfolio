@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import type React from "react";
 
 import RevealText from "@/shared/effects/RevealText";
+import { isCaptureMode } from "@/shared/effects/captureMode";
 
 import {
     SiReact,
@@ -144,7 +145,7 @@ export default function Section4() {
             "(prefers-reduced-motion: reduce)"
         ).matches;
 
-        if (reduceMotion) {
+        if (reduceMotion || isCaptureMode()) {
             section.classList.add("is-visible");
             return;
         }

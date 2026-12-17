@@ -6,8 +6,8 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import ProjectDetailPage from "@/pages/ProjectDetailPage";
 import ScrollToTop from "@/shared/elements/ScrollToTop";
 import AboutPage from "@/pages/AboutPage";
-import ProjectsPage from "@/pages/ProjectsPage";
-import CaseStudiesPage from "@/pages/CaseStudiesPage";
+import PrivacyPage from "@/pages/PrivacyPage";
+import TermsPage from "@/pages/TermsPage";
 
 export default function App() {
   return (
@@ -16,14 +16,14 @@ export default function App() {
     <Routes>
       <Route element={<MainLayout headerStyle={5} footerStyle={5} />}>
         <Route path="/" element={<Home5Page />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
       </Route>
 
       <Route element={<MainLayout headerStyle={5} footerStyle={2} />}>
         <Route path="/about" element={<AboutPage />} />
 
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/case-studies" element={<CaseStudiesPage />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

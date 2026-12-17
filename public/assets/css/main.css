@@ -214,6 +214,11 @@ li,
   z-index: 999;
 }
 
+html.s3-projects-in-view .px-blur-bottom,
+html.s3-projects-in-view .back-to-top-wrapper {
+  z-index: 2;
+}
+
 .block-author .avatar {
   margin-right: -22px;
   width: 64px;
@@ -4347,6 +4352,22 @@ input[type=color] {
   background-repeat: no-repeat;
   transition: background-size 0.3s linear;
   transition: all 0.4s ease 0.3s ease-out;
+}
+.alt-footer-link-item ul li .footer-2-cookie-settings {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--at-neutral-300);
+  font: inherit;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+}
+.alt-footer-link-item ul li .footer-2-cookie-settings:hover {
+  color: var(--at-neutral-0);
 }
 .alt-footer-link-item ul li a::before {
   content: "";

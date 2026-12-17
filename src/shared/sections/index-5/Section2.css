@@ -85,7 +85,7 @@
 }
 
 .about-story__heading-wrap h2 span {
-    color: #63866a;
+    color: #F0440E;
 }
 
 .about-story__intro-note {
@@ -340,30 +340,12 @@
     margin-top: 35px;
 }
 
-.about-story__contact-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    min-height: 51px;
-    padding: 0 22px;
-    border: 1px solid #202820;
-    border-radius: 50px;
-    background: #202820;
+.about-story__booking-btn {
+    background-color: #000;
     color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease;
 }
 
-.about-story__contact-link:hover {
-    transform: translateY(-3px);
-    background: #63866a;
-    border-color: #63866a;
+.about-story__booking-btn:hover {
     color: #fff;
 }
 

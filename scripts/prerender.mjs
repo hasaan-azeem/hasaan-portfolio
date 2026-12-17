@@ -10,8 +10,8 @@ const ROUTES = [
   "/",
   "/about",
   "/contact",
-  "/projects",
-  "/case-studies",
+  "/privacy",
+  "/terms",
   "/404",
 ];
 

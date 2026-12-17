@@ -11,6 +11,8 @@ const PAGE_SOURCES: Record<string, string> = {
   "/": "src/pages/Home5Page.tsx",
   "/about": "src/pages/AboutPage.tsx",
   "/contact": "src/pages/ContactPage.tsx",
+  "/privacy": "src/pages/PrivacyPage.tsx",
+  "/terms": "src/pages/TermsPage.tsx",
 };
 
 function git(cmd: string) {
@@ -55,6 +57,8 @@ const SITEMAP_PATHS = [
   { path: "/", priority: "1.0" },
   { path: "/about", priority: "0.8" },
   { path: "/contact", priority: "0.6" },
+  { path: "/privacy", priority: "0.3" },
+  { path: "/terms", priority: "0.3" },
   { path: "/projects", priority: "0.8" },
   { path: "/case-studies", priority: "0.8" },
   ...PROJECTS.map((project) => ({

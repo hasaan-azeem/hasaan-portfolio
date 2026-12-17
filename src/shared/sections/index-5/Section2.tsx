@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { BOOKING_URL } from "@/seo/site";
 import "./Section2.css";
 
 
@@ -70,7 +70,7 @@ export default function Section2() {
                         <div className="about-story__image-wrap">
 
                             <img
-                                src="/assets/imgs/pages/We audit everything (242 x 248 px).webp"
+                                src="/assets/imgs/pages/hasaan_bento.webp"
                                 alt="Hasaan Azeem"
                                 className="about-story__image"
                                 width={600}
@@ -180,14 +180,21 @@ export default function Section2() {
                         </div>
 
                         <div className="about-story__actions">
-
-                            <Link
-                                to="/contact"
-                                className="about-story__contact-link"
+                            <a
+                                className="at-btn about-story__booking-btn"
+                                href={BOOKING_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
-                                <span>Let's work together</span>
-                                {ARROW}
-                            </Link>
+                                <span>
+                                    <span className="text-1">Book an appointment</span>
+                                    <span className="text-2">Book an appointment</span>
+                                </span>
+                                <i>
+                                    {ARROW}
+                                    {ARROW}
+                                </i>
+                            </a>
 
                             <span className="about-story__availability">
                                 Open to meaningful projects and opportunities

@@ -10,6 +10,8 @@ import { MobileMenuCloneProvider } from "@/shared/mobile-menu/MobileMenuCloneCon
 import ThemeRouteSync from "@/shared/effects/ThemeRouteSync";
 import BackToTop from "@/shared/elements/BackToTop";
 import SmoothScrollEffect from "@/shared/effects/SmoothScrollEffect";
+import CaptureModeAssets from "@/shared/effects/CaptureModeAssets";
+import { isCaptureMode } from "@/shared/effects/captureMode";
 
 type HeaderHandlers = {
   onOpenSearch?: () => void;
@@ -62,6 +64,7 @@ export default function MainLayout({
   mainClass = "bg-neutral-0",
   headerProps,
 }: MainLayoutProps) {
+  const captureMode = isCaptureMode();
   const [searchOpen, setSearchOpen] = useState(false);
   const [hamburgerMenuOpen, setHamburgerMenuOpen] = useState(false);
   const footerRef = useRef<HTMLElement | null>(null);
@@ -140,8 +143,14 @@ export default function MainLayout({
   return (
     <MobileMenuCloneProvider>
       <div className="px-blur-bottom" />
-      <SmoothScrollEffect />
-      <DeferredGlobalEffects />
+      {captureMode ? (
+        <CaptureModeAssets />
+      ) : (
+        <>
+          <SmoothScrollEffect />
+          <DeferredGlobalEffects />
+        </>
+      )}
       <ThemeRouteSync />
       <HeaderComponent
         {...(headerProps ?? {})}

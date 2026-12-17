@@ -1,12 +1,14 @@
-// GA4 loader. No-ops unless VITE_GA_MEASUREMENT_ID (e.g. G-XXXXXXXXXX) is set.
+// Google Analytics and Tag Manager load only after the visitor allows analytics.
 const ID = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) || "G-N1KCHPMKYZ";
+const GTM_ID = (import.meta.env.VITE_GTM_ID as string | undefined) || "GTM-WX2D97NP";
 
 type GtagWindow = Window & { dataLayer: unknown[]; gtag: (...args: unknown[]) => void };
+let initialized = false;
 
 export function initAnalytics() {
-  if (!ID || typeof window === "undefined") return;
+  if (typeof window === "undefined" || initialized) return;
+  initialized = true;
   const w = window as unknown as Partial<GtagWindow> & { dataLayer?: unknown[] };
-  if (w.gtag) return;
 
   w.dataLayer = w.dataLayer || [];
   w.gtag = function () {
@@ -21,13 +23,34 @@ export function initAnalytics() {
   document.head.appendChild(s);
 
   w.gtag("js", new Date());
+  w.gtag("consent", "default", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  w.gtag("consent", "update", { analytics_storage: "granted" });
   // SPA: page views are sent manually on route change
   w.gtag("config", ID, { send_page_view: false });
+
+  if (GTM_ID) {
+    w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const gtm = document.createElement("script");
+    gtm.async = true;
+    gtm.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+    document.head.appendChild(gtm);
+  }
+}
+
+export function setAnalyticsConsent(allowed: boolean) {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as Partial<GtagWindow>;
+  w.gtag?.("consent", "update", { analytics_storage: allowed ? "granted" : "denied" });
 }
 
 type DL = Window & { dataLayer?: unknown[] };
 
-// With GTM installed (index.html), events go to the dataLayer; GTM triggers on them.
+// With GTM enabled after consent, events go to the dataLayer; GTM triggers on them.
 function push(payload: Record<string, unknown>) {
   const w = window as unknown as DL;
   (w.dataLayer = w.dataLayer || []).push(payload);

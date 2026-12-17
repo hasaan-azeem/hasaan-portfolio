@@ -5,6 +5,7 @@ import Swiper from "swiper";
 import type { Swiper as SwiperInstance } from "swiper";
 import { Autoplay, FreeMode, Thumbs } from "swiper/modules";
 import { BOOKING_URL } from "@/seo/site";
+import { isCaptureMode } from "@/shared/effects/captureMode";
 
 const AVATARS = [
     { src: "/assets/imgs/pages/Img2/3.webp", alt: "Hasaan Azeem", thumbClass: "thumb-slide-1" },
@@ -64,8 +65,8 @@ export default function Section5() {
             slidesPerView: 1,
             slidesPerGroup: 1,
             centeredSlides: true,
-            loop: true,
-            autoplay: {
+            loop: !isCaptureMode(),
+            autoplay: isCaptureMode() ? false : {
                 delay: 5000,
                 disableOnInteraction: false,
             },
@@ -85,6 +86,8 @@ export default function Section5() {
 
     // GSAP thumbs parallax: scatter thumb 1,2,4,5 on scroll by breakpoint
     useEffect(() => {
+        if (isCaptureMode()) return;
+
         let mounted = true;
 
         const init = async () => {

@@ -6,12 +6,14 @@ import {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { isCaptureMode } from "@/shared/effects/captureMode";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const prefersReducedMotion = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  isCaptureMode() ||
+  (typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 type RevealProps = {
   children: ReactNode;

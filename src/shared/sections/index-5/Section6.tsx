@@ -153,7 +153,7 @@ export default function Section6() {
                   className="w-100 scale-img-from-to"
                   data-value-1="1.5"
                   data-value-2="1"
-                  src="/assets/imgs/pages/webp-images/resume.webp"
+                  src="/assets/imgs/pages/hasaan_bento.webp"
                   alt="Hasaan Azeem résumé preview"
                   width={550}
                   height={540}

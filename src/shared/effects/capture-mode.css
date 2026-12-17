@@ -1,0 +1,42 @@
+html[data-capture-mode="true"] *,
+html[data-capture-mode="true"] *::before,
+html[data-capture-mode="true"] *::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition: none !important;
+}
+
+html[data-capture-mode="true"] #smooth-wrapper,
+html[data-capture-mode="true"] #smooth-content {
+  position: static !important;
+  height: auto !important;
+  min-height: 100%;
+  overflow: visible !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
+html[data-capture-mode="true"] #header-sticky {
+  position: static !important;
+  top: auto !important;
+  transform: none !important;
+}
+
+html[data-capture-mode="true"] .back-to-top-wrapper {
+  display: none !important;
+}
+
+html[data-capture-mode="true"] .footer-fixed-bottom,
+html[data-capture-mode="true"] .about-story__visual,
+html[data-capture-mode="true"] .about-figures__title,
+html[data-capture-mode="true"] .ct-faq__head {
+  position: static !important;
+  top: auto !important;
+}
+
+html[data-capture-mode="true"] .skills-section__header,
+html[data-capture-mode="true"] .skills-card,
+html[data-capture-mode="true"] .skills-section__bottom {
+  opacity: 1 !important;
+  transform: none !important;
+}
