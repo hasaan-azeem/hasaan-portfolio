@@ -66,11 +66,11 @@ export const FAQS: { q: string; a: string; body: ReactNode }[] = [
     },
     {
         q: "Where can I follow Hasaan Azeem?",
-        a: "You can explore my code on GitHub, professional background on LinkedIn, and portfolio at hasaan.netlify.app. I share development projects, technical work, and learning updates with the developer community.",
+        a: "You can explore my code on GitHub, professional background on LinkedIn, and Instagram. I share development projects, technical work, and learning updates with the developer community.",
         body: (
             <p>
                 You can explore my code on GitHub, professional background on
-                LinkedIn, and portfolio at hasaan.netlify.app. I share
+                LinkedIn, and Instagram. I share
                 development projects, technical work, and learning updates
                 with the developer community.
             </p>
