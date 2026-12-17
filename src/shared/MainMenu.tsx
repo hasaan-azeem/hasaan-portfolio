@@ -7,6 +7,8 @@ type Item = { to: string; label: string };
 const MENU_LINKS: Item[] = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
+  { to: "/projects", label: "Projects" },
+  { to: "/case-studies", label: "Case Studies" },
   { to: "/contact", label: "Contact" },
 ];
 

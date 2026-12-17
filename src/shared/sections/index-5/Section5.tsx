@@ -4,6 +4,7 @@ import RevealText from "@/shared/effects/RevealText";
 import Swiper from "swiper";
 import type { Swiper as SwiperInstance } from "swiper";
 import { Autoplay, FreeMode, Thumbs } from "swiper/modules";
+import { BOOKING_URL } from "@/seo/site";
 
 const AVATARS = [
     { src: "/assets/imgs/pages/Img2/3.webp", alt: "Hasaan Azeem", thumbClass: "thumb-slide-1" },
@@ -26,6 +27,7 @@ const ARROW_SVG = (
         height="15"
         viewBox="0 0 16 15"
         fill="none"
+        aria-hidden="true"
     >
         <path
             d="M0.0001297 8.99993L0 3.00407e-05L2 0L2.0001 6.99993L12.1719 7.00003L8.22224 3.05027L9.63644 1.63606L16.0003 8.00003L9.63644 14.364L8.22224 12.9497L12.1719 9.00003L0.0001297 8.99993Z"
@@ -187,7 +189,10 @@ export default function Section5() {
                                                 alt={avatar.alt}
                                                 width={150}
                                                 height={150}
-                                                className="img-cover" loading="lazy" />
+                                                className="img-cover"
+                                                loading="lazy"
+                                                decoding="async"
+                                            />
                                         </div>
                                     </div>
                                 ))}
@@ -228,7 +233,7 @@ export default function Section5() {
                                 >
                                     {ARROW_SVG}
                                 </Link>
-                                <Link className="at-btn z-index-1" to="https://calendar.app.google/YfbveQGAuJS9kPEv5">
+                                <Link className="at-btn z-index-1" to={BOOKING_URL}>
                                     Get in touch
                                 </Link>
                                 <Link

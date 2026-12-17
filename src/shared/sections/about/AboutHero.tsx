@@ -87,11 +87,12 @@ export default function AboutHero() {
         <div className="about-hero__card">
           <div className="about-hero__card-text">
             <span className="about-hero__tagline">
-              Full Stack Developer · AI Builder · Gujranwala, Pakistan
+              Full Stack Software Engineer · Lahore, Pakistan
             </span>
             <h2>
-              Building web products, AI-powered features and scalable
-              software, and growing toward my own agency.
+              Full Stack Software Engineer building web applications,
+              business software, e-commerce platforms, and practical AI
+              integrations &amp; workflow automation.
             </h2>
           </div>
 
@@ -101,7 +102,9 @@ export default function AboutHero() {
             alt="Hasaan Azeem"
             width={600}
             height={800}
+            loading="eager"
             fetchPriority="high"
+            decoding="async"
           />
         </div>
       </div>

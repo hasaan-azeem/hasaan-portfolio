@@ -1,6 +1,7 @@
 
 import { Link, Navigate, useParams } from "react-router-dom";
 import PageMeta from "@/seo/PageMeta";
+import { DEFAULT_DESCRIPTION } from "@/seo/site";
 import RevealText from "@/shared/effects/RevealText";
 import Breadcrumbs from "@/shared/elements/Breadcrumbs";
 import "@/shared/elements/Breadcrumbs.css";
@@ -26,7 +27,7 @@ export default function ProjectDetailPage() {
     <>
       <PageMeta
         title={`${project.title} | Project by Hasaan Azeem`}
-        description={project.description}
+        description={`${DEFAULT_DESCRIPTION} ${project.description}`}
       />
 
       <div className="pt-85" />
@@ -66,6 +67,9 @@ export default function ProjectDetailPage() {
               alt={project.imageAlt}
               width={1200}
               height={900}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
 
@@ -138,6 +142,17 @@ export default function ProjectDetailPage() {
                   <span key={tech}>{tech}</span>
                 ))}
               </div>
+            </div>
+          </div>
+
+          <div className="s3-detail-overview">
+            <div className="s3-detail-section-label">
+              <span>06 / OUTCOME</span>
+            </div>
+
+            <div className="s3-detail-overview-content">
+              <h2>Project outcome</h2>
+              <p>{project.outcome}</p>
             </div>
           </div>
 

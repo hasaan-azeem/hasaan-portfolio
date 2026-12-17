@@ -11,13 +11,14 @@ export default function AboutIntro() {
             </Reveal>
 
             <Reveal as="h2" delay={100} className="about-intro__title">
-              Full Stack Developer &amp; AI Builder.
+              Full Stack Software Engineer.
             </Reveal>
 
             <Reveal delay={200}>
               <p className="about-intro__sub">
-                Building web products and AI solutions that help businesses
-                grow, automate, and scale.
+                Full Stack Software Engineer building web applications,
+                business software, e-commerce platforms, and practical AI
+                integrations &amp; workflow automation.
               </p>
             </Reveal>
           </div>
@@ -25,8 +26,8 @@ export default function AboutIntro() {
           <div className="about-intro__right">
             <Reveal delay={150}>
               <p>
-                I'm Hasaan, a Full Stack Developer from Lahore, Pakistan. I
-                spend most of my time building web applications, experimenting
+                I'm Hasaan, a Full Stack Software Engineer from Lahore,
+                Pakistan. I spend most of my time building web applications, experimenting
                 with AI, exploring new technologies, and figuring out how to
                 turn ideas into products that solve real problems.
               </p>

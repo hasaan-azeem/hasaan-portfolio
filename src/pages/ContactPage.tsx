@@ -1,4 +1,5 @@
 import PageMeta from "@/seo/PageMeta";
+import { DEFAULT_DESCRIPTION, SITE_URL } from "@/seo/site";
 import ContactSection from "@/shared/sections/contact/ContactSection";
 import ContactDetails, { CONTACT_FAQS } from "@/shared/sections/contact/ContactDetails";
 // import RelatedLinks from "@/shared/elements/RelatedLinks";
@@ -9,14 +10,18 @@ export default function ContactPage() {
   return (
     <>
       <PageMeta
-        title="Contact & Book a Call"
-        description="Contact Hasaan Azeem or book a call. AI creator based in Lahore, Pakistan, teaching Claude and automation. Replies within 1 to 2 business days."
+        title="Contact Hasaan Azeem | Full Stack Software Engineer"
+        description={DEFAULT_DESCRIPTION}
         jsonLd={[
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: CONTACT_FAQS.map((f) => ({
+            "@id": `${SITE_URL}/contact#faq`,
+            url: `${SITE_URL}/contact#faq`,
+            isPartOf: { "@id": `${SITE_URL}/contact#webpage` },
+            mainEntity: CONTACT_FAQS.map((f, index) => ({
               "@type": "Question",
+              "@id": `${SITE_URL}/contact#faq-question-${index + 1}`,
               name: f.q,
               acceptedAnswer: { "@type": "Answer", text: f.a },
             })),

@@ -79,6 +79,7 @@ export default function AboutFooterBrand() {
             width={600}
             height={800}
             loading="lazy"
+            decoding="async"
           />
 
           <span className="about-brand__mask">

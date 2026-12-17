@@ -84,6 +84,12 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
                       <Link to="/about">About</Link>
                     </li>
                     <li className="mb-15">
+                      <Link to="/projects">Projects</Link>
+                    </li>
+                    <li className="mb-15">
+                      <Link to="/case-studies">Case Studies</Link>
+                    </li>
+                    <li className="mb-15">
                       <Link to="/contact">Contact</Link>
                     </li>
                   </ul>

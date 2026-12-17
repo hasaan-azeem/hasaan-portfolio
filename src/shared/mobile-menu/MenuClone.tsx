@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useMobileMenuCloneRefs } from "@/shared/mobile-menu/MobileMenuCloneContext";
 
 /**
- * Clone desktop menu (.at-mobile-menu-active > ul) into ALL offcanvas navs
+ * Clone desktop menu (.at-mobile-menu-active > ul) into the active offcanvas nav
  * and bind submenu toggle behavior (slideDown/slideUp) like the HTML template.
  */
 export default function MenuClone() {
@@ -13,7 +13,7 @@ export default function MenuClone() {
     const root = offcanvasRootRef.current;
     if (!sourceUl || !root) return;
 
-    const targetNavs = root.querySelectorAll(".at-offcanvas .at-offcanvas-menu nav, .at-offcanvas-2-area .at-offcanvas-menu nav");
+    const targetNavs = root.querySelectorAll(".at-offcanvas-2-area .at-offcanvas-menu nav");
     if (!targetNavs.length) return;
 
     const slideDown = (el: HTMLElement) => {

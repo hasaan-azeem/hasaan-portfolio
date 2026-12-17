@@ -6,7 +6,14 @@ import path from "node:path";
 
 const dist = path.resolve("dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const ROUTES = ["/", "/contact", "/404"];
+const ROUTES = [
+  "/",
+  "/about",
+  "/contact",
+  "/projects",
+  "/case-studies",
+  "/404",
+];
 
 const esc = (s) =>
   String(s)
@@ -29,17 +36,29 @@ const vite = await createServer({
 });
 try {
   const { render } = await vite.ssrLoadModule("/src/entry-server.tsx");
-  for (const route of ROUTES) {
+  const { PROJECTS } = await vite.ssrLoadModule(
+    "/src/shared/sections/projects/projectsData.ts",
+  );
+  const routes = [
+    ...ROUTES,
+    ...PROJECTS.map((project) => `/projects/${project.slug}`),
+  ];
+  for (const route of routes) {
     globalThis.__SEO__ = undefined;
     const body = render(route === "/404" ? "/__not-found__" : route);
     const m = globalThis.__SEO__;
     if (!m) throw new Error(`No PageMeta rendered for ${route}`);
-    const url = route === "/404" ? m.url.replace("__not-found__", "") : m.url;
+    const url = route === "/404" ? m.url.replace("__not-found__", "404") : m.url;
+    const preloads = [...new Set(body.match(/<link\s+rel="preload"[^>]*\/?>/g) ?? [])];
+    const renderedBody = body.replace(/<link\s+rel="preload"[^>]*\/?>/g, "");
 
     let html = template.replace(
       '<div id="root"></div>',
-      `<div id="root">${body}</div>`,
+      `<div id="root">${renderedBody}</div>`,
     );
+    if (preloads.length) {
+      html = html.replace("</head>", `    ${preloads.join("\n    ")}\n  </head>`);
+    }
     html = setMeta(
       html,
       /<title>[\s\S]*?<\/title>/,
@@ -67,7 +86,7 @@ try {
     html = setMeta(
       html,
       /<meta\s+property="og:type"[^>]*>/,
-      `<meta property="og:type" content="${m.isHome ? "website" : "article"}" />`,
+      `<meta property="og:type" content="website" />`,
     );
 
     html = setMeta(

@@ -3,6 +3,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { execSync } from "child_process";
+import { PROJECTS } from "./src/shared/sections/projects/projectsData";
 
 // Pages included in sitemap.xml
 // Keep these routes synchronized with src/App.tsx and scripts/prerender.mjs.
@@ -54,6 +55,12 @@ const SITEMAP_PATHS = [
   { path: "/", priority: "1.0" },
   { path: "/about", priority: "0.8" },
   { path: "/contact", priority: "0.6" },
+  { path: "/projects", priority: "0.8" },
+  { path: "/case-studies", priority: "0.8" },
+  ...PROJECTS.map((project) => ({
+    path: `/projects/${project.slug}`,
+    priority: "0.7",
+  })),
 ];
 
 function seoFiles(
@@ -90,7 +97,7 @@ function seoFiles(
         (p) => `
   <url>
     <loc>${siteUrl}${p.path === "/" ? "/" : p.path}</loc>
-    <lastmod>${dates[p.path]?.modified ?? ""}</lastmod>
+    ${dates[p.path]?.modified ? `<lastmod>${dates[p.path].modified}</lastmod>` : ""}
     <priority>${p.priority}</priority>
   </url>`
       ).join("\n");
@@ -140,12 +147,15 @@ Sitemap: ${siteUrl}/sitemap.xml
         fileName: "llms.txt",
         source: `# Hasaan Azeem
 
-> Hasaan Azeem is a Full Stack Developer based in Pakistan. He builds web applications, business-focused digital products, ecommerce platforms, and AI-powered integrations and workflow automation solutions.
+> Hasaan Azeem is a Full Stack Software Engineer based in Lahore, Pakistan, with a BSIT from the University of Gujrat. He builds web applications, business software, e-commerce platforms, and practical AI integrations & workflow automation.
 
 ## Key pages
 
 - [Home](${siteUrl}/): Professional introduction, technical expertise, selected projects, and development approach.
+- [About](${siteUrl}/about): Background, education, experience, and technical capabilities.
 - [Contact](${siteUrl}/contact): Get in touch or book an appointment.
+- [Projects](${siteUrl}/projects): Selected software projects and technology stacks.
+- [Case studies](${siteUrl}/case-studies): Project problems, solutions, stacks, and outcomes.
 
 ## Selected projects
 
@@ -153,6 +163,9 @@ Sitemap: ${siteUrl}/sitemap.xml
 - Nordvia Exports: B2B apparel sourcing and export business website.
 - Nexora ERP: ERP and POS application built with .NET and SQL Server.
 - ShopSwift: MERN stack ecommerce application.
+- [WebXGuard project](${siteUrl}/projects/webxguard): Security assessment platform overview.
+- [Nordvia Exports project](${siteUrl}/projects/nordvia): B2B apparel export website overview.
+- [Nexora ERP project](${siteUrl}/projects/nexora): ERP platform overview.
 
 ## Technical expertise
 
@@ -170,6 +183,12 @@ Sitemap: ${siteUrl}/sitemap.xml
 - YouTube: https://www.youtube.com/@hasaan_azeem
 - X: https://x.com/hasaan_azeem
 - Instagram: https://www.instagram.com/autophile03/
+
+## Contact
+
+- Location: Lahore, Pakistan.
+- Email: hasaanazeem07@outlook.com
+- Phone: +92 314 6802816
 `,
       });
     },

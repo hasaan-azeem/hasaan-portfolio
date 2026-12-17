@@ -9,13 +9,12 @@ import "./AboutFaq.css";
 export const FAQS: { q: string; a: string; body: ReactNode }[] = [
     {
         q: "Who is Hasaan Azeem?",
-        a: "I'm Hasaan Azeem, a Full Stack Developer and builder from Pakistan. I develop web applications, business websites, and practical software solutions while sharing what I build and learn along the way.",
+        a: "I'm Hasaan Azeem, a Full Stack Software Engineer building web applications, business software, e-commerce platforms, and practical AI integrations & workflow automation.",
         body: (
             <p>
-                I&apos;m Hasaan Azeem, a Full Stack Developer and builder from
-                Pakistan. I develop web applications, business websites, and
-                practical software solutions while sharing what I build and
-                learn along the way.
+                I&apos;m Hasaan Azeem, a Full Stack Software Engineer building
+                web applications, business software, e-commerce platforms, and
+                practical AI integrations &amp; workflow automation.
             </p>
         ),
     },

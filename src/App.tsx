@@ -6,6 +6,8 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import ProjectDetailPage from "@/pages/ProjectDetailPage";
 import ScrollToTop from "@/shared/elements/ScrollToTop";
 import AboutPage from "@/pages/AboutPage";
+import ProjectsPage from "@/pages/ProjectsPage";
+import CaseStudiesPage from "@/pages/CaseStudiesPage";
 
 export default function App() {
   return (
@@ -20,6 +22,8 @@ export default function App() {
         <Route path="/about" element={<AboutPage />} />
 
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/case-studies" element={<CaseStudiesPage />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

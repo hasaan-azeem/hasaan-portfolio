@@ -76,6 +76,7 @@ export default function Section2() {
                                 width={600}
                                 height={720}
                                 loading="lazy"
+                                decoding="async"
                             />
 
                             <div className="about-story__image-shade" />
@@ -123,8 +124,9 @@ export default function Section2() {
 
                             <p className="about-story__lead">
                                 I’m Hasaan, a Full Stack Software Engineer
-                                who enjoys building things that have a
-                                purpose.
+                                building web applications, business software,
+                                e-commerce platforms, and practical AI
+                                integrations &amp; workflow automation.
                             </p>
 
                             <p>

@@ -8,10 +8,12 @@ export const SITE_NAME = "Hasaan Azeem";
 export const PERSON_NAME = "Hasaan Azeem";
 
 export const DEFAULT_TITLE =
-  "Hasaan Azeem | Full Stack Developer & AI Integrator";
+  "Hasaan Azeem | Full Stack Software Engineer";
 
 export const DEFAULT_DESCRIPTION =
-  "Hasaan Azeem is a Full Stack Developer building web applications, business-focused digital products, ecommerce platforms, and AI-powered integrations and workflow automation solutions.";
+  "Full Stack Software Engineer building web applications, business software, e-commerce platforms, and practical AI integrations & workflow automation.";
+
+export const BOOKING_URL = "https://calendar.app.google/AUAQE4J2iuNRHGSy6";
 
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
@@ -103,28 +105,82 @@ export function buildMeta(
         },
       ];
 
+  const websiteId = `${SITE_URL}/#website`;
+  const personId = `${SITE_URL}/#person`;
+  const webpageId = `${url}#webpage`;
   const jsonLd: object[] = noindex
     ? []
     : [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": websiteId,
+          url: absUrl("/"),
+          name: SITE_NAME,
+          description: DEFAULT_DESCRIPTION,
+          inLanguage: "en",
+          publisher: { "@id": personId },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "@id": personId,
+          name: PERSON_NAME,
+          url: absUrl("/"),
+          image: OG_IMAGE,
+          jobTitle: "Full Stack Software Engineer",
+          description: DEFAULT_DESCRIPTION,
+          email: "hasaanazeem07@outlook.com",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lahore",
+            addressCountry: "PK",
+          },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "University of Gujrat",
+          },
+          knowsAbout: [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "JavaScript",
+            "Node.js",
+            "Express",
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "MySQL",
+            "MongoDB",
+            "AI Integration",
+            "Workflow Automation",
+            "Web Security",
+          ],
+          sameAs: Object.values(SOCIALS),
+        },
         {
           "@context": "https://schema.org",
           "@type":
             path === "/contact"
               ? ["WebPage", "ContactPage"]
               : "WebPage",
-          "@id": `${url}#webpage`,
+          "@id": webpageId,
           url,
           name: fullTitle,
           description,
           inLanguage: "en",
           isPartOf: {
-            "@id": `${SITE_URL}/#website`,
+            "@id": websiteId,
           },
           about: {
-            "@id": `${SITE_URL}/#person`,
+            "@id": personId,
           },
+          ...(crumbs.length
+            ? { breadcrumb: { "@id": `${url}#breadcrumb` } }
+            : {}),
           primaryImageOfPage: {
             "@type": "ImageObject",
+            "@id": `${url}#primaryimage`,
             url: image,
           },
           ...(pageDates(path) && !isHome
@@ -132,7 +188,7 @@ export function buildMeta(
                 datePublished: pageDates(path)!.published,
                 dateModified: pageDates(path)!.modified,
                 author: {
-                  "@id": `${SITE_URL}/#person`,
+                  "@id": personId,
                 },
               }
             : {}),
@@ -142,6 +198,7 @@ export function buildMeta(
               {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
+                "@id": `${url}#breadcrumb`,
                 itemListElement: crumbs,
               },
             ]

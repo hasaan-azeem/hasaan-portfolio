@@ -6,7 +6,6 @@ import MenuClone from "@/shared/mobile-menu/MenuClone";
 import Logo from "@/shared/Logo";
 
 interface SideBarProps {
-  open: boolean;
   hamburgerOpen: boolean;
   onClose: () => void;
 }
@@ -76,75 +75,20 @@ function SocialGrid() {
   );
 }
 
-export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) {
-  const isAnyOpen = open || hamburgerOpen;
-
+export default function SideBar({ hamburgerOpen, onClose }: SideBarProps) {
   return (
     <OffcanvasMenuMount>
       <MenuClone />
       {/* Overlay */}
       <div
-        className={`body-overlay sidebar-overlay ${isAnyOpen ? "apply" : ""}`}
-        aria-hidden={!isAnyOpen}
+        className={`body-overlay sidebar-overlay ${hamburgerOpen ? "apply" : ""}`}
+        aria-hidden={!hamburgerOpen}
         onClick={onClose}
         onKeyDown={(e) => e.key === "Escape" && onClose()}
         role="button"
         tabIndex={0}
         aria-label="Close sidebar"
       />
-
-      {/* at-offcanvas-area */}
-      <div className="at-offcanvas-area" aria-hidden={!open}>
-        <div className={`at-offcanvas ${open ? "opened" : ""}`}>
-          <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
-            <div className="at-offcanvas-logo">
-              <Logo />
-            </div>
-            <div className="at-offcanvas-close-btn">
-              <button type="button" className="close-btn close-sidebar" aria-label="Close" onClick={onClose}>
-                <CloseIconSvg />
-              </button>
-            </div>
-          </div>
-
-          <div className="at-offcanvas-content d-none d-xl-block">
-            <div className="at-offcanvas-title fw-bold">Hey there!</div>
-            <p className="fz-font-lg">
-              I'm Hasaan Azeem, an AI engineer building intelligent products, automations, and scalable software, while sharing how you can do the same.
-            </p>
-          </div>
-
-          <div className="at-offcanvas-menu d-xl-none pb-50">
-            <nav />
-          </div>
-
-          <div className="at-offcanvas-contact">
-            <div className="at-offcanvas-title sm fw-bold">Get in touch</div>
-            <ul>
-              <li>
-                <a className="fz-font-lg" href="mailto:hasaanazeem07@outlook.com">
-                  hasaanazeem07@outlook.com
-                </a>
-              </li>
-              <li>
-                <a className="fz-font-lg" href="tel:+923146802816">
-                  +92 314 6802816
-                </a>
-              </li>
-              <li>
-                <a className="fz-font-lg" href="#" onClick={(e) => e.preventDefault()}>
-                  Lahore, Pakistan
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="at-offcanvas-social">
-            <div className="at-offcanvas-title sm fw-bold">Follow Us</div>
-            <SocialGrid />
-          </div>
-        </div>
-      </div>
 
       {/* at-offcanvas-2-area */}
       <div className={`at-offcanvas-2-area ${hamburgerOpen ? "menu-open" : ""}`} aria-hidden={!hamburgerOpen}>

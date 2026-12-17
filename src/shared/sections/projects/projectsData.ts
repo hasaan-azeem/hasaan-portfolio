@@ -11,6 +11,8 @@ export const PROJECTS = [
       "Security findings can be difficult to organize, prioritize, and act on.",
     solution:
       "A centralized platform for automated scanning, risk assessment, and actionable remediation.",
+    outcome:
+      "Delivers an automated assessment workflow with prioritized security findings and AI-assisted remediation guidance.",
     features: [
       "Automated Vulnerability Scanning",
       "CVSS Risk Prioritization",
@@ -41,6 +43,8 @@ export const PROJECTS = [
       "Buyers need clear product information, customization options, and a reliable way to discuss production.",
     solution:
       "A structured website focused on product discovery, manufacturing capabilities, and enquiry generation.",
+    outcome:
+      "Presents products and manufacturing capabilities through a B2B site designed to support buyer enquiries.",
     features: [
       "Product Categories",
       "Private Label Solutions",
@@ -64,6 +68,8 @@ export const PROJECTS = [
       "Business operations require connected records and structured workflows.",
     solution:
       "A modular ERP foundation with organized APIs, database relationships, and layered architecture.",
+    outcome:
+      "A modular ERP foundation is in development, with product, supplier, and sales modules organized around connected business data.",
     features: [
       "Product Management",
       "Supplier Management",

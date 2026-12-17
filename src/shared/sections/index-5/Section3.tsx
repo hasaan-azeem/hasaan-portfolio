@@ -117,7 +117,7 @@ export default function Section3() {
       <div className="container project-showcase-container s3-projects-container">
         <div className="scroll-section vertical-section position-relative">
           <div className="wrapper">
-            {PROJECTS.map((project, index) => (
+            {PROJECTS.map((project) => (
               <article
                 key={project.slug}
                 className="item s3-project-item"
@@ -133,8 +133,9 @@ export default function Section3() {
                       <img
                         src={project.desktopImage}
                         alt={project.imageAlt}
-                        loading={index === 0 ? "eager" : "lazy"}
-                        fetchPriority={index === 0 ? "high" : "auto"}
+                        width={1200}
+                        height={900}
+                        loading="lazy"
                         decoding="async"
                       />
 
