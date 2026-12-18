@@ -4,11 +4,14 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 import { execSync } from "child_process";
 import { PROJECTS } from "./src/shared/sections/projects/projectsData";
+import { BLOG_POSTS } from "./src/content/blog/posts";
 
 // Pages included in sitemap.xml
 // Keep these routes synchronized with src/App.tsx and scripts/prerender.mjs.
 const PAGE_SOURCES: Record<string, string> = {
   "/": "src/pages/Home5Page.tsx",
+  "/portfolio": "src/pages/PortfolioPage.tsx",
+  "/blog": "src/pages/BlogPage.tsx",
   "/about": "src/pages/AboutPage.tsx",
   "/contact": "src/pages/ContactPage.tsx",
   "/privacy": "src/pages/PrivacyPage.tsx",
@@ -55,15 +58,19 @@ function pageDates() {
 
 const SITEMAP_PATHS = [
   { path: "/", priority: "1.0" },
+  { path: "/portfolio", priority: "0.9" },
+  { path: "/blog", priority: "0.8" },
   { path: "/about", priority: "0.8" },
   { path: "/contact", priority: "0.6" },
   { path: "/privacy", priority: "0.3" },
   { path: "/terms", priority: "0.3" },
-  { path: "/projects", priority: "0.8" },
-  { path: "/case-studies", priority: "0.8" },
   ...PROJECTS.map((project) => ({
     path: `/projects/${project.slug}`,
     priority: "0.7",
+  })),
+  ...BLOG_POSTS.map((post) => ({
+    path: `/blog/${post.slug}`,
+    priority: "0.6",
   })),
 ];
 
@@ -158,8 +165,8 @@ Sitemap: ${siteUrl}/sitemap.xml
 - [Home](${siteUrl}/): Professional introduction, technical expertise, selected projects, and development approach.
 - [About](${siteUrl}/about): Background, education, experience, and technical capabilities.
 - [Contact](${siteUrl}/contact): Get in touch or book an appointment.
-- [Projects](${siteUrl}/projects): Selected software projects and technology stacks.
-- [Case studies](${siteUrl}/case-studies): Project problems, solutions, stacks, and outcomes.
+- [Portfolio](${siteUrl}/portfolio): Selected software projects and case studies.
+- [Blog](${siteUrl}/blog): Practical notes on software, business, and AI.
 
 ## Selected projects
 
@@ -185,7 +192,7 @@ Sitemap: ${siteUrl}/sitemap.xml
 - LinkedIn: https://www.linkedin.com/in/hasaan-azeem/
 - GitHub: https://github.com/hasaan-azeem
 - YouTube: https://www.youtube.com/@hasaan_azeem
-- X: https://x.com/hasaan_azeem
+- X: https://x.com/hasaanazeem
 - Instagram: https://www.instagram.com/autophile03/
 
 ## Contact

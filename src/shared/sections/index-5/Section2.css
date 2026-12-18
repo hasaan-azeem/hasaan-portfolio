@@ -7,7 +7,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: 130px 24px 100px;
+    padding: 100px 0 80px;
     background: #e7e8e5;
     color: #171a17;
 }
@@ -30,8 +30,6 @@
 }
 
 .about-story__container {
-    width: 100%;
-    max-width: 1440px;
     margin: 0 auto;
 }
 
@@ -44,7 +42,7 @@
     grid-template-columns: 150px minmax(0, 1fr);
     gap: 35px;
     align-items: start;
-    margin-bottom: 85px;
+    margin-bottom: 56px;
 }
 
 .about-story__eyebrow {
@@ -78,7 +76,7 @@
 .about-story__heading-wrap h2 {
     max-width: 900px;
     margin: 0;
-    font-size: clamp(38px, 5.2vw, 76px);
+    font-size: clamp(36px, 4.6vw, 68px);
     font-weight: 500;
     line-height: 1.04;
     letter-spacing: -0.075em;
@@ -104,7 +102,7 @@
 .about-story__main {
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(35px, 6vw, 95px);
+    gap: clamp(30px, 5vw, 72px);
     align-items: start;
 }
 
@@ -119,7 +117,7 @@
 
 .about-story__image-wrap {
     position: relative;
-    min-height: 560px;
+    min-height: 500px;
     overflow: hidden;
     border-radius: 18px;
     background: #17221a;
@@ -216,7 +214,7 @@
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    padding: 25px 5px 0;
+    padding: 20px 5px 0;
 }
 
 .about-story__note-mark {
@@ -230,7 +228,7 @@
     max-width: 350px;
     margin: 0;
     color: #4e554e;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1.6;
 }
@@ -247,8 +245,8 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-bottom: 32px;
-    color: #63866a;
+    margin-bottom: 24px;
+    color: black;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -257,7 +255,7 @@
 .about-story__story-line {
     width: 55px;
     height: 1px;
-    background: rgba(99, 134, 106, 0.5);
+    background: rgba(0, 0, 0, 0.5);
 }
 
 .about-story__story-copy {
@@ -265,19 +263,19 @@
 }
 
 .about-story__story-copy p {
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     color: #656b64;
     font-size: 15px;
-    line-height: 1.9;
+    line-height: 1.75;
 }
 
 .about-story__story-copy .about-story__lead {
-    margin-bottom: 25px;
+    margin-bottom: 18px;
     color: #202620;
-    font-size: clamp(23px, 2.3vw, 32px);
+    font-size: clamp(21px, 1.9vw, 28px);
     font-weight: 500;
     letter-spacing: -0.045em;
-    line-height: 1.35;
+    line-height: 1.3;
 }
 
 /* =========================================
@@ -285,15 +283,15 @@
 ========================================= */
 
 .about-story__approach {
-    margin-top: 48px;
-    padding: 27px 30px;
+    margin-top: 34px;
+    padding: 22px 26px;
     border: 1px solid rgba(34, 48, 36, 0.09);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.48);
 }
 
 .about-story__approach-heading {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     color: #777e75;
     font-size: 10px;
     font-weight: 700;
@@ -310,7 +308,7 @@
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 14px;
     align-items: start;
-    padding: 14px 0;
+    padding: 11px 0;
     border-top: 1px solid rgba(34, 48, 36, 0.09);
 }
 
@@ -336,8 +334,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 22px;
-    margin-top: 35px;
+    gap: 18px;
+    margin-top: 24px;
 }
 
 .about-story__booking-btn {
@@ -361,7 +359,7 @@
 
 @media (max-width: 1199px) {
     .about-story {
-        padding-top: 105px;
+        padding-top: 90px;
     }
 
     .about-story__intro {
@@ -384,7 +382,7 @@
     }
 
     .about-story__image-wrap {
-        min-height: 480px;
+        min-height: 420px;
     }
 }
 
@@ -394,13 +392,13 @@
 
 @media (max-width: 991px) {
     .about-story {
-        padding: 90px 24px 75px;
+        padding: 70px 0 60px;
     }
 
     .about-story__intro {
         grid-template-columns: 1fr;
         gap: 25px;
-        margin-bottom: 55px;
+        margin-bottom: 42px;
     }
 
     .about-story__eyebrow {
@@ -422,7 +420,7 @@
     }
 
     .about-story__image-wrap {
-        min-height: 430px;
+        min-height: 380px;
     }
 
     .about-story__story-copy p {
@@ -440,16 +438,16 @@
 
 @media (max-width: 767px) {
     .about-story {
-        padding: 75px 18px 60px;
+        padding: 60px 0 48px;
     }
 
     .about-story__intro {
         gap: 23px;
-        margin-bottom: 38px;
+        margin-bottom: 30px;
     }
 
     .about-story__heading-wrap h2 {
-        font-size: clamp(37px, 9vw, 58px);
+        font-size: clamp(35px, 8vw, 52px);
         line-height: 1.04;
     }
 
@@ -460,11 +458,11 @@
 
     .about-story__main {
         grid-template-columns: 1fr;
-        gap: 42px;
+        gap: 32px;
     }
 
     .about-story__image-wrap {
-        min-height: 500px;
+        min-height: 420px;
     }
 
     .about-story__image-caption {
@@ -474,7 +472,7 @@
     }
 
     .about-story__visual-note {
-        padding-top: 20px;
+        padding-top: 16px;
     }
 
     .about-story__content {
@@ -482,27 +480,27 @@
     }
 
     .about-story__story-label {
-        margin-bottom: 23px;
+        margin-bottom: 20px;
     }
 
     .about-story__story-copy .about-story__lead {
-        font-size: 27px;
+        font-size: 22px;
     }
 
     .about-story__story-copy p {
         font-size: 14px;
-        line-height: 1.8;
+        line-height: 1.7;
     }
 
     .about-story__approach {
-        margin-top: 35px;
-        padding: 23px 20px;
+        margin-top: 28px;
+        padding: 20px 18px;
     }
 
     .about-story__actions {
         align-items: flex-start;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
     }
 }
 
@@ -512,12 +510,11 @@
 
 @media (max-width: 480px) {
     .about-story {
-        padding-right: 15px;
-        padding-left: 15px;
+        padding: 54px 0 44px;
     }
 
     .about-story__image-wrap {
-        min-height: 410px;
+        min-height: 360px;
     }
 
     .about-story__caption-name {
@@ -525,7 +522,7 @@
     }
 
     .about-story__approach {
-        padding: 20px 16px;
+        padding: 18px 15px;
     }
 
     .about-story__approach-item {

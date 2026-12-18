@@ -67,7 +67,7 @@ export default function AboutHero() {
 
   return (
     <section className="about-hero" ref={rootRef}>
-      <div className="about-container">
+      <div className="about-container container">
         <div className="about-hero__crumbs">
           <Breadcrumbs current="About" />
         </div>

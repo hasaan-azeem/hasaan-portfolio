@@ -1,10 +1,7 @@
 
-import { useEffect, useRef } from "react";
-import type React from "react";
-
-import RevealText from "@/shared/effects/RevealText";
-import { isCaptureMode } from "@/shared/effects/captureMode";
-
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import type { IconType } from "react-icons";
 import {
     SiReact,
     SiNextdotjs,
@@ -20,275 +17,416 @@ import {
     SiFastapi,
     SiFlask,
     SiDotnet,
-    SiSharp,
     SiMongodb,
     SiPostgresql,
     SiMysql,
     SiFirebase,
     SiOpenid,
     SiAnthropic,
-    SiGo,
-    SiLangchain,
     SiGit,
     SiGithub,
     SiVercel,
     SiNetlify,
-    SiRender,
     SiWordpress,
     SiWoocommerce,
     SiElementor,
 } from "react-icons/si";
-
-import { DiMsqlServer } from "react-icons/di";
-
 import {
+    TbApi,
+    TbCloud,
+    TbDatabase,
     TbPhoneCall,
     TbPlugConnected,
 } from "react-icons/tb";
 
 import "./Section4.css";
 
-const SKILL_GROUPS = [
+type Skill = {
+    name: string;
+    description: string;
+    icon: IconType;
+};
+
+type SkillGroup = {
+    number: string;
+    title: string;
+    description: string;
+    skills: Skill[];
+};
+
+const SKILL_GROUPS: SkillGroup[] = [
     {
         number: "01",
         title: "Frontend Development",
         description:
-            "Creating responsive interfaces and polished web experiences.",
+            "Creating responsive, intuitive interfaces with a focus on usability, performance and detail.",
         skills: [
-            { name: "React", icon: <SiReact />, color: "#61DAFB" },
-            { name: "Next.js", icon: <SiNextdotjs />, color: "#000000" },
-            { name: "JavaScript", icon: <SiJavascript />, color: "#F7DF1E" },
-            { name: "TypeScript", icon: <SiTypescript />, color: "#3178C6" },
-            { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#06B6D4" },
-            { name: "HTML5", icon: <SiHtml5 />, color: "#E34F26" },
-            { name: "CSS3", icon: <SiCss />, color: "#1572B6" },
-            { name: "GSAP", icon: <SiGsap />, color: "#88CE02" },
+            {
+                name: "React",
+                description: "Building dynamic, component-based user interfaces.",
+                icon: SiReact,
+            },
+            {
+                name: "Next.js",
+                description: "Developing production-ready React applications.",
+                icon: SiNextdotjs,
+            },
+            {
+                name: "JavaScript",
+                description: "Bringing interactive experiences to life.",
+                icon: SiJavascript,
+            },
+            {
+                name: "TypeScript",
+                description: "Writing reliable and maintainable application code.",
+                icon: SiTypescript,
+            },
+            {
+                name: "Tailwind CSS",
+                description: "Building consistent, responsive UI layouts.",
+                icon: SiTailwindcss,
+            },
+            {
+                name: "HTML5",
+                description: "Structuring accessible and semantic web content.",
+                icon: SiHtml5,
+            },
+            {
+                name: "CSS3",
+                description: "Crafting polished layouts and visual details.",
+                icon: SiCss,
+            },
+            {
+                name: "GSAP",
+                description: "Creating smooth, expressive web animations.",
+                icon: SiGsap,
+            },
         ],
     },
     {
         number: "02",
         title: "Backend & APIs",
         description:
-            "Building application logic, APIs, authentication and server-side systems.",
+            "Building the logic, integrations and APIs that power reliable digital products.",
         skills: [
-            { name: "Node.js", icon: <SiNodedotjs />, color: "#5FA04E" },
-            { name: "Express.js", icon: <SiExpress />, color: "#000000" },
-            { name: "Python", icon: <SiPython />, color: "#3776AB" },
-            { name: "FastAPI", icon: <SiFastapi />, color: "#009688" },
-            { name: "Flask", icon: <SiFlask />, color: "#000000" },
-            { name: ".NET", icon: <SiDotnet />, color: "#512BD4" },
-            { name: "C#", icon: <SiSharp />, color: "#68217A" },
-            { name: "REST APIs", icon: <TbPlugConnected />, color: "#2563EB" },
+            {
+                name: "Node.js",
+                description: "Developing scalable server-side applications.",
+                icon: SiNodedotjs,
+            },
+            {
+                name: "Express.js",
+                description: "Creating REST APIs and backend services.",
+                icon: SiExpress,
+            },
+            {
+                name: "Python",
+                description: "Developing backend logic and automation workflows.",
+                icon: SiPython,
+            },
+            {
+                name: "FastAPI",
+                description: "Building fast, typed Python APIs.",
+                icon: SiFastapi,
+            },
+            {
+                name: "Flask",
+                description: "Creating lightweight Python web applications.",
+                icon: SiFlask,
+            },
+            {
+                name: ".NET",
+                description: "Developing applications with the .NET ecosystem.",
+                icon: SiDotnet,
+            },
+            {
+                name: "REST APIs",
+                description: "Connecting applications through structured endpoints.",
+                icon: TbApi,
+            },
+            {
+                name: "Integrations",
+                description: "Connecting third-party services and platforms.",
+                icon: TbPlugConnected,
+            },
         ],
     },
     {
         number: "03",
         title: "Databases",
         description:
-            "Structuring, storing and managing application data reliably.",
+            "Organising application data with practical database design and reliable storage.",
         skills: [
-            { name: "MongoDB", icon: <SiMongodb />, color: "#47A248" },
-            { name: "PostgreSQL", icon: <SiPostgresql />, color: "#4169E1" },
-            { name: "MySQL", icon: <SiMysql />, color: "#4479A1" },
-            { name: "SQL Server", icon: <DiMsqlServer />, color: "#CC2927" },
-            { name: "Firebase", icon: <SiFirebase />, color: "#FFCA28" },
+            {
+                name: "MongoDB",
+                description: "Working with flexible, document-based data.",
+                icon: SiMongodb,
+            },
+            {
+                name: "PostgreSQL",
+                description: "Managing relational data and complex queries.",
+                icon: SiPostgresql,
+            },
+            {
+                name: "MySQL",
+                description: "Building applications around relational databases.",
+                icon: SiMysql,
+            },
+            {
+                name: "Firebase",
+                description: "Using managed backend and real-time data services.",
+                icon: SiFirebase,
+            },
+            {
+                name: "Database Design",
+                description: "Structuring data for maintainability and performance.",
+                icon: TbDatabase,
+            },
         ],
     },
     {
         number: "04",
         title: "AI & Automation",
         description:
-            "Connecting AI capabilities and automating practical business workflows.",
+            "Integrating AI capabilities and automating repetitive business workflows.",
         skills: [
-            { name: "OpenAI", icon: <SiOpenid />, color: "#000000" },
-            { name: "Claude", icon: <SiAnthropic />, color: "#D97757" },
-            { name: "Groq", icon: <SiGo />, color: "#F55036" },
-            { name: "LangChain", icon: <SiLangchain />, color: "#1C3C3C" },
-            { name: "Vapi", icon: <TbPhoneCall />, color: "#2563EB" },
+            {
+                name: "OpenAI",
+                description: "Integrating language models into real applications.",
+                icon: SiOpenid,
+            },
+            {
+                name: "Claude",
+                description: "Using AI models for reasoning and application workflows.",
+                icon: SiAnthropic,
+            },
+            {
+                name: "AI APIs",
+                description: "Connecting AI services to existing products.",
+                icon: TbApi,
+            },
+            {
+                name: "Voice AI",
+                description: "Building voice-based assistants and calling workflows.",
+                icon: TbPhoneCall,
+            },
+            {
+                name: "Automation",
+                description: "Connecting tools to reduce repetitive manual work.",
+                icon: TbPlugConnected,
+            },
         ],
     },
     {
         number: "05",
         title: "Cloud & Deployment",
         description:
-            "Managing source control, cloud fundamentals and application deployment.",
+            "Managing source control, deployment and the tools that take applications live.",
         skills: [
-            { name: "Git", icon: <SiGit />, color: "#F05032" },
-            { name: "GitHub", icon: <SiGithub />, color: "#181717" },
-            { name: "Vercel", icon: <SiVercel />, color: "#000000" },
-            { name: "Netlify", icon: <SiNetlify />, color: "#00C7B7" },
-            { name: "Render", icon: <SiRender />, color: "#46E3B7" },
+            {
+                name: "Git",
+                description: "Tracking changes and managing code versions.",
+                icon: SiGit,
+            },
+            {
+                name: "GitHub",
+                description: "Collaborating and managing software repositories.",
+                icon: SiGithub,
+            },
+            {
+                name: "Vercel",
+                description: "Deploying modern frontend applications.",
+                icon: SiVercel,
+            },
+            {
+                name: "Netlify",
+                description: "Publishing and managing web projects.",
+                icon: SiNetlify,
+            },
+            {
+                name: "Cloud",
+                description: "Working with hosted application infrastructure.",
+                icon: TbCloud,
+            },
         ],
     },
     {
         number: "06",
         title: "CMS & Ecommerce",
         description:
-            "Developing business websites and online stores with flexible platforms.",
+            "Creating content-managed websites and practical online shopping experiences.",
         skills: [
-            { name: "WordPress", icon: <SiWordpress />, color: "#21759B" },
-            { name: "WooCommerce", icon: <SiWoocommerce />, color: "#96588A" },
-            { name: "Elementor", icon: <SiElementor />, color: "#92003B" },
+            {
+                name: "WordPress",
+                description: "Building and managing content-driven websites.",
+                icon: SiWordpress,
+            },
+            {
+                name: "WooCommerce",
+                description: "Creating and managing ecommerce stores.",
+                icon: SiWoocommerce,
+            },
+            {
+                name: "Elementor",
+                description: "Designing and customising WordPress pages.",
+                icon: SiElementor,
+            },
         ],
     },
 ];
 
+function SkillItem({
+    skill,
+    active,
+    onActivate,
+    onDeactivate,
+}: {
+    skill: Skill;
+    active: boolean;
+    onActivate: () => void;
+    onDeactivate: () => void;
+}) {
+    const Icon = skill.icon;
+    const tooltipId = `s4-skill-tooltip-${skill.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")}`;
+
+    return (
+        <button
+            type="button"
+            className={`s4-skill ${active ? "is-active" : ""}`}
+            aria-label={skill.name}
+            aria-describedby={tooltipId}
+            onFocus={onActivate}
+            onBlur={onDeactivate}
+            onClick={onActivate}
+        >
+            <span className="s4-skill__icon">
+                <Icon aria-hidden="true" />
+            </span>
+
+            <span className="s4-skill__tooltip" id={tooltipId} role="tooltip">
+                <span className="s4-skill__tooltip-name">{skill.name}</span>
+                <span className="s4-skill__tooltip-description">
+                    {skill.description}
+                </span>
+            </span>
+        </button>
+    );
+}
+
 export default function Section4() {
     const sectionRef = useRef<HTMLElement | null>(null);
+    const [activeSkill, setActiveSkill] = useState<string | null>(null);
 
     useEffect(() => {
         const section = sectionRef.current;
 
         if (!section) return;
 
-        const reduceMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
-
-        if (reduceMotion || isCaptureMode()) {
-            section.classList.add("is-visible");
-            return;
-        }
-
         const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    section.classList.add("is-visible");
-                    observer.disconnect();
-                }
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
             },
             {
-                threshold: 0.08,
+                threshold: 0.12,
                 rootMargin: "0px 0px -40px 0px",
             }
         );
 
-        observer.observe(section);
+        const elements = section.querySelectorAll("[data-s4-reveal]");
+        elements.forEach((element) => observer.observe(element));
 
         return () => observer.disconnect();
     }, []);
 
     return (
-        <section
-            ref={sectionRef}
-            id="skills"
-            className="skills-section"
-            aria-labelledby="skills-title"
-        >
-            <div className="skills-section__container">
-
-                {/* Header */}
-
-                <div className="skills-section__header">
-
-                    <div className="skills-section__eyebrow">
-                        <span className="skills-section__eyebrow-dot" />
-                        <span>MY TECH STACK</span>
-                    </div>
-
-                    <div className="skills-section__heading">
-
-                        <h2 id="skills-title">
-                            <RevealText>
-                                The tools I use to bring ideas to life.
-                            </RevealText>
+        <section className="s4-section" id="skills" ref={sectionRef}>
+            <div className="s4-container container">
+                <div className="s4-heading" data-s4-reveal>
+                    <div className="s4-heading__content">
+                        <h2 className="s4-heading__title">
+                            The tools behind
+                            <br />
+                            <span>the solutions.</span>
                         </h2>
 
-                        <p>
-                            A practical toolkit for designing, developing,
-                            integrating and shipping digital products.
+                        <p className="s4-heading__description">
+                            A practical mix of technologies I use to build
+                            digital products, connect systems and solve
+                            real-world problems.
                         </p>
-
                     </div>
-
                 </div>
 
-                {/* Skills Grid */}
-
-                <div className="skills-section__grid">
-
+                <div className="s4-groups">
                     {SKILL_GROUPS.map((group, index) => (
-
                         <article
-                            className="skills-card"
+                            className="s4-group"
+                            data-s4-reveal
                             key={group.number}
-                            style={{
-                                "--card-index": index,
-                            } as React.CSSProperties}
+                            style={
+                                {
+                                    "--s4-delay": `${index * 70}ms`,
+                                } as CSSProperties
+                            }
                         >
-
-                            <div className="skills-card__top">
-
-                                <span className="skills-card__number">
-                                    / {group.number}
-                                </span>
-
-                                <span className="skills-card__indicator">
-                                    <span />
-                                </span>
-
+                            <div className="s4-group__number">
+                                {group.number}
                             </div>
 
-                            <div className="skills-card__heading">
-
-                                <h3>{group.title}</h3>
-
-                                <p>{group.description}</p>
-
+                            <div className="s4-group__info">
+                                <h3 className="s4-group__title">
+                                    {group.title}
+                                </h3>
+                                <p className="s4-group__description">
+                                    {group.description}
+                                </p>
                             </div>
 
-                            <div className="skills-card__divider" />
+                            <div className="s4-group__skills">
+                                {group.skills.map((skill) => {
+                                    const skillId = `${group.number}-${skill.name}`;
 
-                            <div className="skills-card__list">
-
-                                {group.skills.map((skill) => (
-
-                                    <div
-                                        className="skills-item"
-                                        key={skill.name}
-                                        title={skill.name}
-                                        style={{
-                                            "--skill-color": skill.color,
-                                        } as React.CSSProperties}
-                                    >
-
-                                        <span className="skills-item__icon">
-                                            {skill.icon}
-                                        </span>
-
-                                        <span className="skills-item__name">
-                                            {skill.name}
-                                        </span>
-
-                                    </div>
-
-                                ))}
-
+                                    return (
+                                        <SkillItem
+                                            key={skillId}
+                                            skill={skill}
+                                            active={activeSkill === skillId}
+                                            onActivate={() =>
+                                                setActiveSkill(skillId)
+                                            }
+                                            onDeactivate={() =>
+                                                setActiveSkill((current) =>
+                                                    current === skillId
+                                                        ? null
+                                                        : current
+                                                )
+                                            }
+                                        />
+                                    );
+                                })}
                             </div>
 
-                            <span className="skills-card__glow" />
-
+                            <span className="s4-group__index" aria-hidden="true">
+                                /
+                            </span>
                         </article>
-
                     ))}
-
                 </div>
 
-                {/* Bottom Statement */}
-
-                <div className="skills-section__bottom">
-
-                    <span className="skills-section__bottom-line" />
-
+                <div className="s4-footer" data-s4-reveal>
+                    <span className="s4-footer__line" />
                     <p>
                         The right technology for the problem,
-                        not technology for its own sake.
+                        <span> not technology for its own sake.</span>
                     </p>
-
-                    <span className="skills-section__bottom-line" />
-
                 </div>
-
             </div>
         </section>
     );

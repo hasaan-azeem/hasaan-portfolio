@@ -2,7 +2,6 @@ import SocialLinks from "@/shared/elements/SocialLinks";
 import { forwardRef } from "react";
 import { Link } from "react-router-dom";
 import Logo from "@/shared/Logo";
-import { openCookieSettings } from "@/lib/cookieConsent";
 
 const ARROW_SVG = (
   <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -83,6 +82,12 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
                     </li>
                     <li className="mb-15">
                       <Link to="/about">About</Link>
+                    </li>
+                    <li className="mb-15">
+                      <Link to="/portfolio">Portfolio</Link>
+                    </li>
+                    <li className="mb-15">
+                      <Link to="/blog">Blog</Link>
                     </li>
                     <li className="mb-15">
                       <Link to="/contact">Contact</Link>

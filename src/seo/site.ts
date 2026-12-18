@@ -20,7 +20,7 @@ export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const SOCIALS = {
   instagram: "https://www.instagram.com/autophile03/",
   youtube: "https://www.youtube.com/@hasaan_azeem",
-  x: "https://x.com/hasaan_azeem",
+  x: "https://x.com/hasaanazeem",
   linkedin: "https://www.linkedin.com/in/hasaan-azeem/",
   github: "https://github.com/hasaan-azeem",
 };

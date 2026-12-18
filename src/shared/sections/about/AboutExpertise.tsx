@@ -27,7 +27,7 @@ const expertise = [
 export default function AboutExpertise() {
   return (
     <section className="about-section about-expertise">
-      <div className="about-container">
+      <div className="about-container container">
         <div className="about-section__heading">
           <span className="about-eyebrow">WHAT I DO</span>
         </div>

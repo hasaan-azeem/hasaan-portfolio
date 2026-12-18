@@ -28,7 +28,6 @@ export default function AboutPage() {
         <AboutMarquee />
         <AboutFigures />
         <AboutCTA />
-        {/* <AboutFooterBrand /> */}
       </main>
     </>
   );

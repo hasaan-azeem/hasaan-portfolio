@@ -44,7 +44,7 @@ export default function AboutFooterBrand() {
 
   return (
     <section className="about-brand">
-      <div className="about-container">
+      <div className="about-container container">
         <Reveal className="about-brand__follow">
           <strong>Follow Hasaan</strong>
           <span>Build with AI. Learn by doing. Turn ideas into products.</span>

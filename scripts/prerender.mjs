@@ -8,6 +8,8 @@ const dist = path.resolve("dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const ROUTES = [
   "/",
+  "/portfolio",
+  "/blog",
   "/about",
   "/contact",
   "/privacy",
@@ -39,9 +41,13 @@ try {
   const { PROJECTS } = await vite.ssrLoadModule(
     "/src/shared/sections/projects/projectsData.ts",
   );
+  const { BLOG_POSTS } = await vite.ssrLoadModule(
+    "/src/content/blog/posts.ts",
+  );
   const routes = [
     ...ROUTES,
     ...PROJECTS.map((project) => `/projects/${project.slug}`),
+    ...BLOG_POSTS.map((post) => `/blog/${post.slug}`),
   ];
   for (const route of routes) {
     globalThis.__SEO__ = undefined;

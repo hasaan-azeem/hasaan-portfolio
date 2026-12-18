@@ -5,7 +5,7 @@
   overflow: hidden;
   width: calc(100% - clamp(16px, 3vw, 44px));
   max-width: 2200px;
-  min-height: 570px;
+  min-height: 480px;
   margin: 0 auto 18px;
   padding: 48px clamp(24px, 5vw, 84px) 0;
   border: 1px solid #ededeb;
@@ -122,7 +122,7 @@
   position: relative;
   z-index: 2;
   margin: 0 0 20px;
-  font-size: clamp(64px, 8vw, 120px);
+  font-size: clamp(72px, 11vw, 160px);
   font-weight: 500;
   letter-spacing: -.085em;
   line-height: .82;
@@ -146,7 +146,7 @@
 
 @media (max-width: 991px) {
   .footer-5 {
-    min-height: 490px;
+    min-height: 430px;
     padding: 34px 20px 0;
     border-radius: 20px;
   }
@@ -192,6 +192,10 @@
 }
 
 @media (max-width: 480px) {
+  .footer-5 {
+    min-height: 400px;
+  }
+
   .footer-5__word {
     font-size: clamp(30px, 7.5vw, 38px);
   }

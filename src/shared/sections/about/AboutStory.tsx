@@ -1,7 +1,7 @@
 export default function AboutStory() {
   return (
     <section className="about-section about-story">
-      <div className="about-container">
+      <div className="about-container container">
         <div className="about-section__heading">
           <span className="about-eyebrow">01 / THE PERSON BEHIND THE CODE</span>
           <span className="about-section__side-label">MY STORY</span>

@@ -10,13 +10,25 @@
         <loc>https://hasaanazeem.vercel.app/about</loc>
     </url>
     <url>
+        <loc>https://hasaanazeem.vercel.app/portfolio</loc>
+    </url>
+    <url>
+        <loc>https://hasaanazeem.vercel.app/blog</loc>
+    </url>
+    <url>
         <loc>https://hasaanazeem.vercel.app/contact</loc>
     </url>
     <url>
-        <loc>https://hasaanazeem.vercel.app/projects</loc>
+        <loc>https://hasaanazeem.vercel.app/blog/start-with-the-problem</loc>
     </url>
     <url>
-        <loc>https://hasaanazeem.vercel.app/case-studies</loc>
+        <loc>https://hasaanazeem.vercel.app/blog/where-ai-automation-fits</loc>
+    </url>
+    <url>
+        <loc>https://hasaanazeem.vercel.app/blog/make-the-next-step-obvious</loc>
+    </url>
+    <url>
+        <loc>https://hasaanazeem.vercel.app/blog/design-around-real-workflows</loc>
     </url>
     <url>
         <loc>https://hasaanazeem.vercel.app/projects/webxguard</loc>

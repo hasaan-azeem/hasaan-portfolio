@@ -17,14 +17,6 @@
   overflow: hidden;
 }
 
-.about-container {
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding-left: clamp(18px, 4vw, 60px);
-  padding-right: clamp(18px, 4vw, 60px);
-}
-
 /* =========================================
    SHARED
 ========================================= */

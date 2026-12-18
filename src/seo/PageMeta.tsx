@@ -55,8 +55,8 @@ export default function PageMeta({ title, description, favicon, image, noindex, 
     meta("property", "og:url", m.url);
     meta("property", "og:image", m.image);
     meta("name", "twitter:card", "summary_large_image");
-    meta("name", "twitter:site", "@hasaan_azeem");
-    meta("name", "twitter:creator", "@hasaan_azeem");
+    meta("name", "twitter:site", "@hasaanazeem");
+    meta("name", "twitter:creator", "@hasaanazeem");
     meta("name", "twitter:title", m.fullTitle);
     meta("name", "twitter:description", m.description);
     meta("name", "twitter:image", m.image);

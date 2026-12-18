@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
@@ -30,10 +31,31 @@ const ARROW_RIGHT_SVG = (
   </svg>
 );
 
+const ARROW_SVG = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="15"
+    viewBox="0 0 16 15"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M0.0001297 8.99993L0 3.00407e-05L2 0L2.0001 6.99993L12.1719 7.00003L8.22224 3.05027L9.63644 1.63606L16.0003 8.00003L9.63644 14.364L8.22224 12.9497L12.1719 9.00003L0.0001297 8.99993Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
 const IMAGE_SIZE = { width: 1448, height: 1086 };
 
-export default function Section3() {
+export default function Section3({
+  showPortfolioLink = true,
+}: {
+  showPortfolioLink?: boolean;
+}) {
   const sectionRef = useRef<HTMLElement | null>(null);
+
   const [activeProject, setActiveProject] = useState<string | null>(
     PROJECTS[0]?.slug ?? null,
   );
@@ -44,6 +66,7 @@ export default function Section3() {
 
     const root = document.documentElement;
     const inViewClass = "s3-projects-in-view";
+
     const observer = new IntersectionObserver(([entry]) => {
       root.classList.toggle(inViewClass, entry.isIntersecting);
     });
@@ -56,18 +79,17 @@ export default function Section3() {
     };
   }, []);
 
-  /* Opening/closing a row changes the page height. Any GSAP ScrollTrigger on the
-     page (other sections, fade animations) must recalculate its positions,
-     otherwise elements can appear in the wrong place while scrolling. */
+  /* Refresh GSAP ScrollTrigger when project accordion height changes. */
   useEffect(() => {
     if (isCaptureMode()) return;
 
     let cancelled = false;
+
     const t = window.setTimeout(() => {
       void import("gsap/ScrollTrigger").then(({ default: ScrollTrigger }) => {
         if (!cancelled) ScrollTrigger.refresh();
       });
-    }, 720); // slightly longer than the 650ms open/close animation
+    }, 720);
 
     return () => {
       cancelled = true;
@@ -94,6 +116,35 @@ export default function Section3() {
               <RevealText>My portfolio</RevealText>
             </h2>
 
+            {/* SECTION 5 BUTTON DESIGN AND ANIMATION */}
+            {showPortfolioLink && (
+              <div
+                className="at-btn-group at_fade_anim"
+                data-delay=".4"
+                data-fade-from="bottom"
+                data-ease="bounce"
+              >
+                <Link
+                  className="at-btn-circle"
+                  to="/portfolio"
+                  aria-label="View all case studies"
+                >
+                  {ARROW_SVG}
+                </Link>
+
+                <Link className="at-btn z-index-1" to="/portfolio">
+                  Read All Case Studies
+                </Link>
+
+                <Link
+                  className="at-btn-circle"
+                  to="/portfolio"
+                  aria-label="View all case studies"
+                >
+                  {ARROW_SVG}
+                </Link>
+              </div>
+            )}
           </div>
         </header>
 
@@ -111,7 +162,7 @@ export default function Section3() {
                 key={project.slug}
                 className={`s3-project-row ${isActive ? "is-active" : ""}`}
               >
-                {/* HEADER ROW (always visible) */}
+                {/* HEADER ROW */}
                 <div
                   className="s3-project-row-main"
                   onClick={() => toggle(project.slug)}

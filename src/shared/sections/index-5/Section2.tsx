@@ -1,11 +1,11 @@
+
 import { BOOKING_URL } from "@/seo/site";
 import "./Section2.css";
 
-
 const APPROACH = [
-    "Understand the problem before choosing the technology.",
-    "Build with clarity, usability, and maintainability in mind.",
-    "Keep learning, improving, and refining the solution.",
+    "Understand the business challenge before choosing the technology.",
+    "Build practical solutions around real user and business needs.",
+    "Improve, refine, and scale with long-term value in mind.",
 ];
 
 const ARROW = (
@@ -27,6 +27,18 @@ const ARROW = (
     </svg>
 );
 
+const ARROW_DIAGONAL_SVG = (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+            d="M3 13L13 3M4 3H13V12"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+    </svg>
+);
+
 export default function Section2() {
     return (
         <section
@@ -34,37 +46,36 @@ export default function Section2() {
             className="about-story"
             aria-labelledby="about-story-title"
         >
-            <div className="about-story__container">
+            <div className="about-story__container container">
 
                 {/* Section intro */}
-
                 <div className="about-story__intro">
 
                     <div className="about-story__eyebrow">
-                        <span className="about-story__eyebrow-dot" />
-                        <span>A LITTLE ABOUT ME</span>
+                        <span>WHY ME</span>
+                        <span className="s3-eyebrow-arrow">
+                            {ARROW_DIAGONAL_SVG}
+                        </span>
                     </div>
 
                     <div className="about-story__heading-wrap">
                         <h2 id="about-story-title">
-                            I enjoy turning complex ideas into
-                            <span> useful digital experiences.</span>
+                            I turn business challenges into
+                            <span> practical digital solutions.</span>
                         </h2>
 
                         <p className="about-story__intro-note">
-                            A developer by craft. A problem-solver by mindset.
-                            Always curious about what can be built next.
+                            Engineering mindset. Business-first thinking.
+                            Technology that delivers real value.
                         </p>
                     </div>
 
                 </div>
 
                 {/* Main story layout */}
-
                 <div className="about-story__main">
 
                     {/* Personal image */}
-
                     <div className="about-story__visual">
 
                         <div className="about-story__image-wrap">
@@ -83,7 +94,7 @@ export default function Section2() {
 
                             <div className="about-story__image-caption">
                                 <span className="about-story__caption-label">
-                                    THE PERSON BEHIND THE CODE
+                                    THE PERSON BEHIND THE SOLUTIONS
                                 </span>
 
                                 <span className="about-story__caption-name">
@@ -104,15 +115,14 @@ export default function Section2() {
                         <div className="about-story__visual-note">
                             <span className="about-story__note-mark">“</span>
                             <p>
-                                Good technology should make things simpler,
-                                not more complicated.
+                                Good technology doesn't just solve problems.
+                                It makes better ways of working possible.
                             </p>
                         </div>
 
                     </div>
 
                     {/* Personal story */}
-
                     <div className="about-story__content">
 
                         <div className="about-story__story-label">
@@ -124,42 +134,41 @@ export default function Section2() {
 
                             <p className="about-story__lead">
                                 I’m Hasaan, a Full Stack Software Engineer
-                                building web applications, business software,
-                                e-commerce platforms, and practical AI
-                                integrations &amp; workflow automation.
+                                helping businesses solve operational challenges,
+                                streamline workflows, and turn ideas into
+                                practical digital solutions through software and AI.
                             </p>
 
                             <p>
-                                My journey started with a curiosity about
-                                how websites work. That curiosity grew into
-                                a deeper interest in software engineering,
-                                from crafting user interfaces to working
-                                with APIs, databases, authentication, and
-                                the systems behind an application.
+                                I approach software from a business perspective.
+                                Every project starts with understanding what's
+                                slowing a business down, what can be improved,
+                                and where technology can make a meaningful difference.
                             </p>
 
                             <p>
-                                Since then, I’ve worked on projects ranging
-                                from ecommerce and business websites to
-                                security tools and business management
-                                software. Each one has taught me something
-                                new about turning an idea into a working
-                                product.
+                                My experience includes e-commerce platforms,
+                                business websites, custom management systems,
+                                security tools, and AI-powered integrations.
+                                I work across the entire process, from understanding
+                                requirements to building and deploying solutions.
                             </p>
 
                             <p>
-                                Today, I bring together engineering,
-                                product thinking, and practical AI
-                                integrations to build solutions that are
-                                useful, thoughtful, and built to grow.
+                                My focus is simple: build software that reduces
+                                unnecessary work, improves processes, and gives
+                                businesses room to grow. I bring together
+                                full-stack development, product thinking, and
+                                practical AI automation to make that happen.
                             </p>
 
                         </div>
 
+                        {/* Working philosophy */}
                         <div className="about-story__approach">
 
                             <div className="about-story__approach-heading">
-                                WHAT GUIDES MY WORK
+                                HOW I APPROACH PROBLEMS
                             </div>
 
                             <div className="about-story__approach-list">
@@ -179,6 +188,7 @@ export default function Section2() {
 
                         </div>
 
+                        {/* CTA */}
                         <div className="about-story__actions">
                             <a
                                 className="at-btn about-story__booking-btn"
@@ -187,8 +197,12 @@ export default function Section2() {
                                 rel="noopener noreferrer"
                             >
                                 <span>
-                                    <span className="text-1">Book an appointment</span>
-                                    <span className="text-2">Book an appointment</span>
+                                    <span className="text-1">
+                                        Let's discuss your project
+                                    </span>
+                                    <span className="text-2">
+                                        Let's discuss your project
+                                    </span>
                                 </span>
                                 <i>
                                     {ARROW}
@@ -197,7 +211,7 @@ export default function Section2() {
                             </a>
 
                             <span className="about-story__availability">
-                                Open to meaningful projects and opportunities
+                                Open to meaningful projects and collaborations
                             </span>
 
                         </div>

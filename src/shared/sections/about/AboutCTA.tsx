@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "./socials";
 export default function AboutCTA() {
   return (
     <section className="about-cta-wrap">
-      <div className="about-container">
+      <div className="about-container container">
         <Reveal className="about-cta">
           <div className="about-cta__glow" aria-hidden="true" />
 

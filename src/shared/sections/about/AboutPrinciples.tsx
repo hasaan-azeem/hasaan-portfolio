@@ -22,7 +22,7 @@ const principles = [
 export default function AboutPrinciples() {
   return (
     <section className="about-section about-principles">
-      <div className="about-container">
+      <div className="about-container container">
         <div className="about-section__heading">
           <span className="about-eyebrow">04 / HOW I THINK</span>
           <span className="about-section__side-label">MY APPROACH</span>

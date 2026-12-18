@@ -8,6 +8,9 @@ import ScrollToTop from "@/shared/elements/ScrollToTop";
 import AboutPage from "@/pages/AboutPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import TermsPage from "@/pages/TermsPage";
+import PortfolioPage from "@/pages/PortfolioPage";
+import BlogPage from "@/pages/BlogPage";
+import BlogPostPage from "@/pages/BlogPostPage";
 
 export default function App() {
   return (
@@ -18,10 +21,13 @@ export default function App() {
         <Route path="/" element={<Home5Page />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:slug" element={<BlogPostPage />} />
       </Route>
 
       <Route element={<MainLayout headerStyle={5} footerStyle={2} />}>
-        <Route path="/about" element={<AboutPage />} />
 
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />

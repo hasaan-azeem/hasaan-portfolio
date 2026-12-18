@@ -97,9 +97,9 @@ export default function SideBar({ hamburgerOpen, onClose }: SideBarProps) {
           <div className="at-offcanvas-2-left">
             <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
               <Logo />
-              <span className="hamburger-close-btn close-sidebar" role="button" tabIndex={0} aria-label="Close" onClick={onClose}>
+              <button type="button" className="hamburger-close-btn close-sidebar" aria-label="Close menu" onClick={onClose}>
                 <CloseIconSvg />
-              </span>
+              </button>
             </div>
 
             <div className="at-offcanvas-menu counter-row">
@@ -110,15 +110,6 @@ export default function SideBar({ hamburgerOpen, onClose }: SideBarProps) {
               <SocialGrid />
             </div>
 
-            <span
-              className="hamburger-close-btn hamburger-mobile-close-btn close-sidebar d-md-none"
-              role="button"
-              tabIndex={0}
-              aria-label="Close"
-              onClick={onClose}
-            >
-              CLOSE
-            </span>
           </div>
         </div>
       </div>

@@ -39,3 +39,215 @@
   font-weight: 500;
   padding: 10px 0 10px 18px;
 }
+
+.at-offcanvas-2-wrapper {
+  box-sizing: border-box;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.at-offcanvas-2-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.at-offcanvas-2-left {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+.at-offcanvas-2-left .at-offcanvas-menu {
+  flex: 0 0 auto;
+}
+
+.at-offcanvas-social {
+  display: block;
+  margin: auto 0 0;
+  padding: 20px 0 0;
+}
+
+.at-offcanvas-social__grid {
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.at-offcanvas-social__grid > li {
+  flex: 0 0 auto;
+}
+
+.at-offcanvas-social__link {
+  width: auto;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.at-offcanvas-social__link svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .at-offcanvas-social__grid {
+    gap: 14px 20px;
+  }
+
+  .at-offcanvas-social {
+    margin-bottom: 32px;
+  }
+
+  .at-offcanvas-social__link {
+    gap: 8px;
+    font-size: 15px;
+  }
+
+  .at-offcanvas-social__link svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.at-offcanvas-2-wrapper button.hamburger-close-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+
+@media (max-width: 767.98px) {
+  .at-offcanvas-2-area.menu-open {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    transition: none;
+  }
+
+  .at-offcanvas-2-area .offcanvas-bg {
+    inset: 8px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border-radius: 20px;
+    background: rgba(242, 242, 242, 0.96);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.14);
+  }
+
+  .at-offcanvas-2-area.menu-open .offcanvas-bg {
+    clip-path: circle(150% at calc(100% - 34px) 34px);
+  }
+
+  .at-offcanvas-2-wrapper {
+    padding: 70px 40px 28px 48px;
+  }
+
+  .at-offcanvas-2-left .at-offcanvas-menu ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .at-offcanvas-2-wrapper .at-header-logo {
+    margin-bottom: 50px !important;
+  }
+
+  .at-offcanvas-2-wrapper .at-offcanvas-menu > nav > ul > li {
+    transition: opacity 0.45s ease !important;
+    transition-delay: 0s !important;
+  }
+
+  .at-offcanvas-2-wrapper .at-offcanvas-menu > nav > ul > li > a {
+    font-size: clamp(36px, 7vw, 42px);
+    line-height: 1.22;
+    letter-spacing: -0.055em;
+    transition:
+      opacity 0.45s ease,
+      transform 0.45s ease,
+      color 0.2s ease !important;
+    transition-delay: 0s !important;
+  }
+
+  .at-offcanvas-2-wrapper .at-offcanvas-menu > nav > ul > li > a:hover {
+    color: #f0440e;
+  }
+
+  .at-offcanvas-2-left .at-offcanvas-menu {
+    margin-bottom: 0;
+    padding-bottom: 110px;
+  }
+
+  .at-offcanvas-2-left .at-offcanvas-menu ul {
+    max-height: calc(100vh - 270px);
+    max-height: calc(100dvh - 270px);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .at-offcanvas-2-wrapper .hamburger-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .at-offcanvas-2-wrapper .hamburger-mobile-close-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .at-offcanvas-2-wrapper {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .at-offcanvas-social__grid {
+    gap: 10px 12px;
+  }
+
+  .at-offcanvas-social__link {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 767.98px) and (max-height: 580px) {
+  .at-offcanvas-2-wrapper {
+    padding-top: 54px;
+    padding-bottom: 18px;
+  }
+
+  .at-offcanvas-2-left {
+    min-height: 0;
+  }
+
+  .at-offcanvas-2-wrapper .at-header-logo {
+    margin-bottom: 40px !important;
+  }
+
+  .at-offcanvas-2-left .at-offcanvas-menu {
+    padding-bottom: 85px;
+  }
+
+  .at-offcanvas-social {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+}
+
+@media (max-height: 700px) {
+  .at-offcanvas-2-wrapper {
+    padding-top: clamp(32px, 8vh, 56px);
+    padding-bottom: 18px;
+  }
+
+  .at-offcanvas-2-wrapper .at-header-logo {
+    margin-bottom: clamp(20px, 4vh, 32px) !important;
+  }
+
+  .at-offcanvas-2-left .at-offcanvas-menu {
+    margin-bottom: 16px;
+    padding-bottom: clamp(24px, 8vh, 48px);
+  }
+
+  .at-offcanvas-social {
+    margin-bottom: 48px;
+  }
+}

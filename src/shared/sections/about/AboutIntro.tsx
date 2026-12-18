@@ -3,7 +3,7 @@ import { Reveal } from "./motion";
 export default function AboutIntro() {
   return (
     <section className="about-intro">
-      <div className="about-container">
+      <div className="about-container container">
         <div className="about-intro__grid">
           <div className="about-intro__left">
             <Reveal>

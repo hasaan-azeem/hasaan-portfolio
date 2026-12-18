@@ -24,7 +24,7 @@ const figures = [
 export default function AboutFigures() {
   return (
     <section className="about-section about-figures">
-      <div className="about-container">
+      <div className="about-container container">
         <div className="about-section__heading">
           <span className="about-eyebrow">IN NUMBERS</span>
         </div>

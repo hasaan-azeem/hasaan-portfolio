@@ -35,7 +35,7 @@ const milestones = [
 export default function AboutJourney() {
   return (
     <section className="about-section about-journey">
-      <div className="about-container">
+      <div className="about-container container">
         <div className="about-section__heading">
           <span className="about-eyebrow">CAREER</span>
         </div>

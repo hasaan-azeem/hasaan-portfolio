@@ -93,6 +93,20 @@ export default function MainLayout({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (!hamburgerMenuOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
+    };
+  }, [hamburgerMenuOpen]);
+
   // Bridge DOM class triggers (used by Header4-15 ported from Next.js) to MainLayout state.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
