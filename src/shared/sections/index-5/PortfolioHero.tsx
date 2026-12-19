@@ -12,7 +12,7 @@ export default function PortfolioHero() {
 
         <div className="portfolio-hero__content">
           <h1 id="portfolio-hero-title">
-            Digital work for businesses
+            Digital work for businesses{" "}
             <span>ready for what&apos;s next.</span>
           </h1>
 

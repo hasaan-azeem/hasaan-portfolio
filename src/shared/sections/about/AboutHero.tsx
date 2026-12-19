@@ -90,9 +90,7 @@ export default function AboutHero() {
               Full Stack Software Engineer · Lahore, Pakistan
             </span>
             <h2>
-              Full Stack Software Engineer building web applications,
-              business software, e-commerce platforms, and practical AI
-              integrations &amp; workflow automation.
+              Helping businesses build smarter digital solutions through software development and AI automation.
             </h2>
           </div>
 

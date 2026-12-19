@@ -51,9 +51,9 @@
     gap: 10px;
     padding-top: 13px;
     color: #343a34;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.08em;
     white-space: nowrap;
 }
 
@@ -79,7 +79,7 @@
     font-size: clamp(36px, 4.6vw, 68px);
     font-weight: 500;
     line-height: 1.04;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.03em;
 }
 
 .about-story__heading-wrap h2 span {
@@ -183,7 +183,7 @@
     color: #fff;
     font-size: clamp(30px, 3vw, 43px);
     font-weight: 600;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.03em;
     line-height: 1.1;
 }
 
@@ -274,7 +274,7 @@
     color: #202620;
     font-size: clamp(21px, 1.9vw, 28px);
     font-weight: 500;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.025em;
     line-height: 1.3;
 }
 

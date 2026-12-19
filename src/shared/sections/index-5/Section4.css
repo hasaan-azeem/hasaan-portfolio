@@ -75,7 +75,7 @@
     font-size: clamp(38px, 5.3vw, 70px);
     font-weight: 500;
     line-height: 0.99;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.03em;
 }
 
 .s4-heading__title span {
@@ -146,7 +146,7 @@
     font-size: clamp(18px, 1.7vw, 23px);
     font-weight: 550;
     line-height: 1.2;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.025em;
 }
 
 .s4-group__description {
