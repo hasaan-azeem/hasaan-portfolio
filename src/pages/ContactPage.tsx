@@ -1,5 +1,5 @@
 import PageMeta from "@/seo/PageMeta";
-import { DEFAULT_DESCRIPTION, SITE_URL } from "@/seo/site";
+import { SITE_URL } from "@/seo/site";
 import ContactSection from "@/shared/sections/contact/ContactSection";
 import ContactDetails, { CONTACT_FAQS } from "@/shared/sections/contact/ContactDetails";
 // import RelatedLinks from "@/shared/elements/RelatedLinks";
@@ -11,7 +11,7 @@ export default function ContactPage() {
     <>
       <PageMeta
         title="Contact Hasaan Azeem | Full Stack Software Engineer"
-        description={DEFAULT_DESCRIPTION}
+        description="Get in touch with Hasaan Azeem about full-stack web development, business software, e-commerce platforms, or practical AI integrations."
         jsonLd={[
           {
             "@context": "https://schema.org",

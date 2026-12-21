@@ -4,6 +4,7 @@ export interface Project {
     category: string | string[];
     title: string;
     description: string;
+    metaDescription?: string;
     problem: string;
     solution: string;
     outcome: string;
@@ -56,6 +57,8 @@ export const PROJECTS: Project[] = [
         title: "Nordvia Exports",
         description:
             "A premium B2B digital presence for an apparel export business, designed to communicate manufacturing capabilities and turn product interest into buyer enquiries.",
+        metaDescription:
+            "B2B apparel export website showcasing products and manufacturing capabilities to support buyer enquiries.",
         problem:
             "Buyers need clear product information, customization options, and a reliable way to discuss production.",
         solution:
@@ -81,6 +84,8 @@ export const PROJECTS: Project[] = [
         title: "Nexora ERP",
         description:
             "A modular ERP system under development, designed to structure business operations through connected modules, maintainable architecture, and reliable data management.",
+        metaDescription:
+            "Modular ERP under development for business operations, with connected data and organized product, supplier, and sales modules.",
         problem:
             "Business operations require connected records and structured workflows.",
         solution:

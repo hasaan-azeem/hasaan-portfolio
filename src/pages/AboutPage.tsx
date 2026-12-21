@@ -1,5 +1,4 @@
 import PageMeta from "@/seo/PageMeta";
-import { DEFAULT_DESCRIPTION } from "@/seo/site";
 import {
   AboutHero,
   AboutIntro,
@@ -17,7 +16,7 @@ export default function AboutPage() {
     <>
       <PageMeta
         title="About Hasaan Azeem | Full Stack Software Engineer"
-        description={DEFAULT_DESCRIPTION}
+        description="Learn about Hasaan Azeem's background, education, and approach to building thoughtful web applications and practical software."
       />
 
       <main className="about-page">

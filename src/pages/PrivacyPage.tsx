@@ -31,12 +31,12 @@ const sections = [
     content: (
       <>
         <p>
-          If you allow optional analytics in the cookie banner, Google Analytics and Google Tag
-          Manager are loaded to understand page visits and interactions, including page views,
-          email link clicks, and outbound link clicks. They may use cookies or similar
+          If you allow optional analytics in the cookie banner, Google Analytics is loaded to
+          understand page visits and interactions, including page views, email link clicks,
+          and outbound link clicks. It may use cookies or similar
           technologies and receive technical and usage information such as your browser,
           device, approximate location, and pages visited. If you reject analytics, these
-          analytics tags are not loaded by this site.
+          analytics scripts are not loaded by this site.
         </p>
         <p>
           The site is hosted on Vercel. Like most hosting providers, Vercel may process basic

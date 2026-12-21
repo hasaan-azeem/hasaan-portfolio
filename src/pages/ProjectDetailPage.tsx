@@ -1,7 +1,6 @@
 
 import { Link, Navigate, useParams } from "react-router-dom";
 import PageMeta from "@/seo/PageMeta";
-import { DEFAULT_DESCRIPTION } from "@/seo/site";
 import RevealText from "@/shared/effects/RevealText";
 import Breadcrumbs from "@/shared/elements/Breadcrumbs";
 import "@/shared/elements/Breadcrumbs.css";
@@ -27,7 +26,7 @@ export default function ProjectDetailPage() {
     <>
       <PageMeta
         title={`${project.title} | Project by Hasaan Azeem`}
-        description={`${DEFAULT_DESCRIPTION} ${project.description}`}
+        description={project.metaDescription ?? project.description}
       />
 
       <div className="pt-85" />

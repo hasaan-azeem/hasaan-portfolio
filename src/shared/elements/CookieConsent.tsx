@@ -56,7 +56,7 @@ export default function CookieConsent() {
             />
             <span>
               <strong>Analytics</strong>
-              <small>Google Analytics and Google Tag Manager</small>
+              <small>Google Analytics</small>
             </span>
           </label>
         ) : null}

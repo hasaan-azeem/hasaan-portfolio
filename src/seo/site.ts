@@ -1,8 +1,6 @@
+import { getSiteUrl } from "@/seo/siteConfig";
 
-export const SITE_URL = (
-  (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, "") ||
-  "https://hasaanazeem.vercel.app"
-);
+export const SITE_URL = getSiteUrl(import.meta.env.VITE_SITE_URL);
 
 export const SITE_NAME = "Hasaan Azeem";
 export const PERSON_NAME = "Hasaan Azeem";
@@ -85,7 +83,7 @@ export function buildMeta(
     : `${input.title} | ${SITE_NAME}`;
 
   const description = input.description || DEFAULT_DESCRIPTION;
-  const image = input.image || OG_IMAGE;
+  const image = new URL(input.image || OG_IMAGE, SITE_URL).href;
   const noindex = !!input.noindex;
 
   const crumbs = isHome

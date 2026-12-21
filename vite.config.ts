@@ -5,6 +5,7 @@ import path from "path";
 import { execSync } from "child_process";
 import { PROJECTS } from "./src/shared/sections/projects/projectsData";
 import { BLOG_POSTS } from "./src/content/blog/posts";
+import { getSiteUrl } from "./src/seo/siteConfig";
 
 // Pages included in sitemap.xml
 // Keep these routes synchronized with src/App.tsx and scripts/prerender.mjs.
@@ -211,9 +212,7 @@ export default defineConfig(({ mode }) => {
 
   const dates = pageDates();
 
-  const siteUrl = (
-    env.VITE_SITE_URL || "https://hasaanazeem.vercel.app"
-  ).replace(/\/+$/, "");
+  const siteUrl = getSiteUrl(env.VITE_SITE_URL);
 
   return {
     plugins: [
