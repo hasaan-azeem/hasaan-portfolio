@@ -1,0 +1,102 @@
+.about-expertise .service-card-reveal {
+  min-width: 0;
+}
+
+.about-expertise .service-card {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 34px);
+  overflow: hidden;
+  background: #f7f7f5;
+  border: 1px solid #dededc;
+  border-radius: 20px;
+  transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 20%),
+    rgba(240, 68, 14, 0.12),
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.service-card__art {
+  display: grid;
+  place-items: center;
+  height: clamp(120px, 12vw, 180px);
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 1px solid #dededc;
+  border-radius: 12px;
+  background-color: #f0f0ed;
+  background-image:
+    linear-gradient(#dededc 1px, transparent 1px),
+    linear-gradient(90deg, #dededc 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.service-illustration {
+  width: min(90%, 240px);
+  height: 90%;
+  stroke: #555;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 350ms ease;
+}
+
+.service-illustration__accent {
+  stroke: var(--about-accent);
+  stroke-width: 2;
+}
+
+.about-expertise .service-card h3 {
+  margin: 10px 0 12px;
+}
+
+.about-expertise .service-card p {
+  margin-bottom: 24px;
+}
+
+.about-expertise .service-card .about-tags span {
+  background: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-expertise .service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(240, 68, 14, 0.55);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  }
+
+  .service-card:hover::before {
+    opacity: 1;
+  }
+
+  .service-card:hover .service-illustration {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-expertise .service-card,
+  .service-card::before,
+  .service-illustration {
+    transition: none;
+  }
+
+  .about-expertise .service-card:hover,
+  .service-card:hover .service-illustration {
+    transform: none;
+  }
+}

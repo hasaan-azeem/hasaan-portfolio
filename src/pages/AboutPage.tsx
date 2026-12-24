@@ -1,4 +1,5 @@
 import PageMeta from "@/seo/PageMeta";
+import BlogCarouselSection from "@/shared/sections/BlogCarouselSection";
 import {
   AboutHero,
   AboutIntro,
@@ -26,6 +27,7 @@ export default function AboutPage() {
         <AboutJourney />
         <AboutMarquee />
         <AboutFigures />
+        <BlogCarouselSection />
         <AboutCTA />
       </main>
     </>

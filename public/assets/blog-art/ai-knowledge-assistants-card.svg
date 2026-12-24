@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" style="--a:#ff805c;--b:#8fd6cf">
+<defs>
+<radialGradient id="bg" cx="55%" cy="40%" r="80%"><stop stop-color="#2e425a"/><stop offset="1" stop-color="#162634"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#a4bed0" stroke-opacity=".13"/></pattern>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#07111c" flood-opacity=".55"/></filter>
+</defs>
+<path fill="url(#bg)" d="M0 0H800V1000H0Z"/><path fill="url(#grid)" d="M0 0H800V1000H0Z"/>
+<g transform="translate(0 180)"><g opacity=".32" fill="none" stroke="#8fd6cf"><ellipse cx="400" cy="535" rx="290" ry="32"/><ellipse cx="400" cy="535" rx="240" ry="23"/></g><rect x="125" y="155" width="220" height="48" rx="10" fill="#29465d" stroke="#6b8497"/><rect x="140" y="217" width="220" height="48" rx="10" fill="#29465d" stroke="#6b8497"/><rect x="155" y="279" width="220" height="48" rx="10" fill="#29465d" stroke="#6b8497"/><path d="M355 255L430 310" fill="none" stroke="var(--b)" stroke-width="4" /><circle cx="487" cy="327" r="83" fill="#274559" stroke="var(--a)" stroke-width="5"/><circle cx="487" cy="327" r="52" fill="none" stroke="var(--b)" stroke-width="3"/><circle cx="487" cy="327" r="15" fill="var(--a)" /><rect x="355" y="442" width="275" height="50" rx="13" fill="#304a5f" /></g>
+</svg>

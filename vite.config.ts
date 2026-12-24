@@ -1,10 +1,14 @@
 
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "path";
 import { execSync } from "child_process";
 import { PROJECTS } from "./src/shared/sections/projects/projectsData";
-import { BLOG_POSTS } from "./src/content/blog/posts";
+import {
+  parseBlogPosts,
+  selectPublishedBlogPosts,
+} from "./src/lib/blog-validation";
 import { getSiteUrl } from "./src/seo/siteConfig";
 
 // Pages included in sitemap.xml
@@ -18,6 +22,21 @@ const PAGE_SOURCES: Record<string, string> = {
   "/privacy": "src/pages/PrivacyPage.tsx",
   "/terms": "src/pages/TermsPage.tsx",
 };
+
+function readPublishedBlogPosts() {
+  const contentDirectory = path.resolve("src/content/blog");
+  const sources = Object.fromEntries(
+    readdirSync(contentDirectory)
+      .filter((file) => file.endsWith(".md"))
+      .sort()
+      .map((file) => [
+        `../content/blog/${file}`,
+        readFileSync(path.join(contentDirectory, file), "utf8"),
+      ]),
+  );
+
+  return selectPublishedBlogPosts(parseBlogPosts(sources));
+}
 
 function git(cmd: string) {
   try {
@@ -57,7 +76,11 @@ function pageDates() {
   return out;
 }
 
-const SITEMAP_PATHS = [
+const SITEMAP_PATHS: Array<{
+  path: string;
+  priority: string;
+  modified?: string;
+}> = [
   { path: "/", priority: "1.0" },
   { path: "/portfolio", priority: "0.9" },
   { path: "/blog", priority: "0.8" },
@@ -69,9 +92,10 @@ const SITEMAP_PATHS = [
     path: `/projects/${project.slug}`,
     priority: "0.7",
   })),
-  ...BLOG_POSTS.map((post) => ({
+  ...readPublishedBlogPosts().map((post) => ({
     path: `/blog/${post.slug}`,
     priority: "0.6",
+    modified: post.updatedAt ?? post.publishedAt,
   })),
 ];
 
@@ -109,7 +133,7 @@ function seoFiles(
         (p) => `
   <url>
     <loc>${siteUrl}${p.path === "/" ? "/" : p.path}</loc>
-    ${dates[p.path]?.modified ? `<lastmod>${dates[p.path].modified}</lastmod>` : ""}
+    ${p.modified ?? dates[p.path]?.modified ? `<lastmod>${p.modified ?? dates[p.path].modified}</lastmod>` : ""}
     <priority>${p.priority}</priority>
   </url>`
       ).join("\n");

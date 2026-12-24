@@ -1,0 +1,197 @@
+.apple-blog-carousel {
+  min-width: 0;
+}
+
+.apple-blog-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 2px 14px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.apple-blog-track::-webkit-scrollbar {
+  display: none;
+}
+
+.apple-blog-card {
+  position: relative;
+  flex: 0 0 min(400px, 78vw);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #e8e8e5;
+  color: #fff;
+  text-align: left;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.apple-blog-card img,
+.apple-blog-card__shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.apple-blog-card img {
+  object-fit: cover;
+}
+
+.apple-blog-card__shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.62) 42%, transparent 85%);
+  pointer-events: none;
+}
+
+.apple-blog-card__text {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  gap: 10px;
+  padding: clamp(20px, 2.5vw, 32px);
+}
+
+.apple-blog-card__text > span,
+.apple-blog-dialog__category {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.apple-blog-card__text strong {
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.apple-blog-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.apple-blog-controls button,
+.apple-blog-dialog__close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #dededc;
+  border-radius: 50%;
+  background: #f5f5f3;
+  color: #171717;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.apple-blog-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.apple-blog-card:focus-visible,
+.apple-blog-controls button:focus-visible,
+.apple-blog-dialog a:focus-visible,
+.apple-blog-dialog button:focus-visible {
+  outline: 2px solid #f0440e;
+  outline-offset: 3px;
+}
+
+.apple-blog-dialog {
+  width: min(760px, calc(100% - 32px));
+  max-width: none;
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  color: #171717;
+}
+
+.apple-blog-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.apple-blog-dialog__inner {
+  position: relative;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.apple-blog-dialog__close {
+  position: sticky;
+  top: 12px;
+  margin: 0 0 8px auto;
+}
+
+.apple-blog-dialog__category {
+  color: #b8360c;
+}
+
+.apple-blog-dialog h2 {
+  margin: 12px 0;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.12;
+}
+
+.apple-blog-dialog__meta {
+  color: #666;
+  font-size: 13px;
+}
+
+.apple-blog-dialog img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+
+.apple-blog-dialog__inner > p:not(.apple-blog-dialog__meta) {
+  line-height: 1.7;
+}
+
+.apple-blog-dialog a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #b8360c;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.latest-blog-section {
+  padding: clamp(48px, 7vw, 100px) clamp(16px, 2.5vw, 40px);
+  background: #fff;
+  color: #171717;
+}
+
+.latest-blog-section__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.latest-blog-section__header h2 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.latest-blog-section__header a {
+  color: #171717;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

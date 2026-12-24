@@ -8,6 +8,7 @@ import Section3 from "@/shared/sections/index-5/Section3";
 import Section4 from "@/shared/sections/index-5/Section4";
 import Section5 from "@/shared/sections/index-5/Section5";
 import Section6 from "@/shared/sections/index-5/Section6";
+import BlogCarouselSection from "@/shared/sections/BlogCarouselSection";
 
 export default function Home5Page() {
   return (
@@ -41,6 +42,7 @@ export default function Home5Page() {
       <Section3 />
       <Section5 />
       <Section6 />
+      <BlogCarouselSection />
       <AboutFaq />
     </>
   );

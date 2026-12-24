@@ -118,6 +118,12 @@ I focus on building practical digital products that combine clean architecture, 
 
 [Explore All Articles →](https://www.hasaanbuilds.online/blog)
 
+### Writing and publishing articles
+
+Create `src/content/blog/<slug>.md` with YAML frontmatter for `title`, `slug`, `excerpt`, `category`, `publishedAt`, and `cover`, then write the article in Markdown below the frontmatter. The slug must match the filename, and category must be one of Product Thinking, AI & Automation, Web Development, or Business Software. Optional fields include `updatedAt`, `author`, `tags`, `featured`, `draft`, `seoTitle`, `seoDescription`, and `relatedPostSlugs`.
+
+Article images can live in `public/blog/<slug>/`; reference them from Markdown and the `cover` field as `/blog/<slug>/image.webp`. Existing articles continue using their current cover paths. Set `draft: true` to keep an article out of published pages, sitemap, and prerendered routes; drafts default to `false`. `npm run build` validates frontmatter and generates article pages automatically.
+
 ---
 
 ## Portfolio Directory
@@ -151,6 +157,6 @@ I focus on building practical digital products that combine clean architecture, 
 
 **Engineering solutions. Building products. Integrating intelligence.**
 
-[www.hasaanbuilds.online](https://www.hasaanbuilds.online)
+[Portfolio](https://www.hasaanbuilds.online)
 
 </div>

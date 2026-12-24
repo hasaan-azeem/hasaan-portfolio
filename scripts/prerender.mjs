@@ -32,6 +32,7 @@ function setMeta(html, re, tag) {
 }
 
 const vite = await createServer({
+  mode: "production",
   server: { middlewareMode: true },
   appType: "custom",
   logLevel: "error",
@@ -41,13 +42,14 @@ try {
   const { PROJECTS } = await vite.ssrLoadModule(
     "/src/shared/sections/projects/projectsData.ts",
   );
-  const { BLOG_POSTS } = await vite.ssrLoadModule(
-    "/src/content/blog/posts.ts",
+  const { getPublishedBlogPosts } = await vite.ssrLoadModule(
+    "/src/lib/blog.ts",
   );
+  const blogPosts = getPublishedBlogPosts();
   const routes = [
     ...ROUTES,
     ...PROJECTS.map((project) => `/projects/${project.slug}`),
-    ...BLOG_POSTS.map((post) => `/blog/${post.slug}`),
+    ...blogPosts.map((post) => `/blog/${post.slug}`),
   ];
   for (const route of routes) {
     globalThis.__SEO__ = undefined;

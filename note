@@ -1,0 +1,6 @@
+Ek hi image dono jagah use karni ho:
+
+2000×1250 px (16:10), WebP recommend karunga.
+Subject/logo center ke qareeb rakho, charon taraf 10–15% safe margin; edges par text na rakho.
+Quality achi rakhte hue file ko roughly 200–350 KB tak compress karo.
+Bilkul crop-perfect result ke liye alag assets chahiye: card ~1200×1100 px, aur banner desktop ~2080×920 px; mobile banner crop roughly 900×625 px. Abhi architecture mein alag banner field nahi hai, is liye single image ke saath thoda crop expected hai.

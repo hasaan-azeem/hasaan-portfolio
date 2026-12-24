@@ -29,15 +29,17 @@ export default function ContactPage() {
         ]}
       />
 
-      <div className="pt-85" />
+      <div className="contact-page-layout">
+        <div className="pt-85" />
 
-      <div className="container pt-40 d-flex justify-content-center">
-        <Breadcrumbs current="Contact" />
+        <div className="container pt-40 d-flex justify-content-center">
+          <Breadcrumbs current="Contact" />
+        </div>
+
+        <ContactSection />
+        <ContactDetails />
+        {/* <RelatedLinks /> */}
       </div>
-
-      <ContactSection />
-      <ContactDetails />
-      {/* <RelatedLinks /> */}
     </>
   );
 }

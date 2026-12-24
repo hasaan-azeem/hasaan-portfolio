@@ -8,29 +8,6 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
-export interface BlogPost {
-  id: string;
-  slug: string;
-  category: string;
-  category_filter: string;
-  title: string;
-  excerpt: string;
-  author: string;
-  author_avatar: string | null;
-  published_at: string;
-  cover_image: string;
-  hero_image: string | null;
-  intro_heading: string | null;
-  body_html: string | null;
-  gallery_images: { url: string; alt: string }[];
-  tags: string[];
-  prev_slug: string | null;
-  prev_title: string | null;
-  next_slug: string | null;
-  next_title: string | null;
-  sort_order: number;
-}
-
 export interface GalleryCell {
   src: string;
   alt: string;
@@ -90,26 +67,7 @@ export interface CaseStudy {
   sort_order: number;
 }
 
-// ── Queries ────────────────────────────────────────────────────────────────
-
-export async function getBlogPosts(): Promise<BlogPost[]> {
-  const { data, error } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .order("sort_order", { ascending: true });
-  if (error) throw error;
-  return data as BlogPost[];
-}
-
-export async function getBlogPost(slug: string): Promise<BlogPost | null> {
-  const { data, error } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("slug", slug)
-    .single();
-  if (error) return null;
-  return data as BlogPost;
-}
+// ── Case-study queries ─────────────────────────────────────────────────────
 
 export async function getCaseStudies(): Promise<CaseStudy[]> {
   const { data, error } = await supabase

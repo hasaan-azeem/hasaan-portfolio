@@ -23,9 +23,12 @@ export default function SmoothScrollEffect() {
   const footerTimelineRef = useRef<TimelineInstance | null>(null);
   const resizeObserverRef = useRef<ResizeObserver | null>(null);
   const { pathname } = useLocation();
+  const isBlogReader = /^\/blog\/[^/]+\/?$/.test(pathname);
 
   // One-time init of ScrollSmoother + footer reveal.
   useEffect(() => {
+    // Native scrolling lets the article's sticky contents track the viewport.
+    if (isBlogReader) return;
     let mounted = true;
     let resizeHandler: (() => void) | null = null;
 
@@ -112,13 +115,14 @@ export default function SmoothScrollEffect() {
       scrollSmootherRef.current?.kill?.();
       scrollSmootherRef.current = null;
     };
-  }, []);
+  }, [isBlogReader]);
 
   // Re-scan `[data-speed]` / `[data-lag]` only on SUBSEQUENT route changes (not the initial
   // render — `effects: true` at create time already scanned). ScrollSmoother only auto-scans
   // once, so SPA navigation needs us to re-apply manually for the new page's sections.
   const firstRenderRef = useRef(true);
   useEffect(() => {
+    if (isBlogReader) return;
     if (firstRenderRef.current) {
       firstRenderRef.current = false;
       return;
@@ -147,7 +151,7 @@ export default function SmoothScrollEffect() {
     return () => {
       cancelled = true;
     };
-  }, [pathname]);
+  }, [pathname, isBlogReader]);
 
   return null;
 }

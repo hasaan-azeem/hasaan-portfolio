@@ -1,0 +1,48 @@
+/* Expand only the requested page sections beyond Bootstrap's container limits. */
+.about-story > .container,
+.s4-section > .container,
+.block-journey > .container,
+.about-faq > .container,
+.about-page:not(.portfolio-page) > section > .about-container,
+.portfolio-page .portfolio-hero > .container,
+.portfolio-page > .about-cta-wrap > .container,
+.contact-page-layout > .container,
+.contact-page-layout section > .container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 40px);
+}
+
+/* Keep prose at a comfortable reading measure on wide displays. */
+.about-page:not(.portfolio-page) .about-intro__right p,
+.about-page:not(.portfolio-page) .about-card p,
+.contact-page-layout .ct-faq-item__a,
+.block-journey .journey-list__desc {
+  max-width: 70ch;
+}
+
+.contact-page-layout .ct-book {
+  max-width: none;
+}
+
+.contact-page-layout > .container .tbc {
+  margin-bottom: 0;
+}
+
+.contact-page-layout > .sec-4-about {
+  padding-top: clamp(20px, 3vw, 40px);
+}
+
+/* Keep the portrait proportionate as the story grid grows on wide screens. */
+@media (min-width: 1600px) {
+  .about-story .about-story__main {
+    grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  }
+
+  .about-story .about-story__image-wrap {
+    min-height: 0;
+    aspect-ratio: 5 / 6;
+  }
+}

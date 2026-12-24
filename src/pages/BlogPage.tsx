@@ -3,11 +3,12 @@ import { Link } from "react-router-dom";
 import PageMeta from "@/seo/PageMeta";
 import {
   BLOG_CATEGORIES,
-  BLOG_POSTS,
   formatBlogPostDate,
+  getBlogPostsByCategory,
+  getPublishedBlogPosts,
   getBlogPostReadTime,
-  type BlogPost,
-} from "@/content/blog/posts";
+} from "@/lib/blog";
+import type { BlogPost, BlogCategory } from "@/types/blog";
 import Breadcrumbs from "@/shared/elements/Breadcrumbs";
 import "@/shared/elements/Breadcrumbs.css";
 import SocialLinks from "@/shared/elements/SocialLinks";
@@ -25,13 +26,17 @@ function PostDetails({ post }: { post: BlogPost }) {
 }
 
 export default function BlogPage() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const categories = ["All", ...BLOG_CATEGORIES];
+  const [selectedCategory, setSelectedCategory] = useState<BlogCategory | "All">("All");
+  const categories: Array<BlogCategory | "All"> = ["All", ...BLOG_CATEGORIES];
   const visiblePosts =
     selectedCategory === "All"
-      ? BLOG_POSTS
-      : BLOG_POSTS.filter((post) => post.category === selectedCategory);
-  const [featuredPost, ...otherPosts] = visiblePosts;
+      ? getPublishedBlogPosts()
+      : getBlogPostsByCategory(selectedCategory);
+  const featuredPost =
+    visiblePosts.find((post) => post.featured) ?? visiblePosts[0];
+  const otherPosts = visiblePosts.filter(
+    (post) => post.slug !== featuredPost?.slug,
+  );
 
   return (
     <>
@@ -87,7 +92,7 @@ export default function BlogPage() {
                   aria-label={`Read featured article: ${featuredPost.title}`}
                 >
                   <div className="blog-featured__art" aria-hidden="true">
-                    <img src={featuredPost.cover} alt="" />
+                    <img src={featuredPost.banner ?? featuredPost.cover} alt="" />
                     <span className="blog-featured__art-label">
                       HASAAN AZEEM / FIELD NOTES
                     </span>
@@ -116,9 +121,7 @@ export default function BlogPage() {
                           <img src={post.cover} alt="" loading="lazy" />
                         </div>
                         <div className="blog-card__body">
-                          <span className="blog-card__category">
-                            {post.category}
-                          </span>
+                          <span className="blog-card__category">{post.category}</span>
                           <h2>{post.title}</h2>
                           <p>{post.excerpt}</p>
                           <PostDetails post={post} />

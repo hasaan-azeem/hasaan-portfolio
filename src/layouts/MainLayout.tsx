@@ -1,4 +1,5 @@
 import "./layout-fixes.css";
+import "./section-widths.css";
 import { Outlet } from "react-router-dom";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Header2 from "@/shared/header/Header2";
