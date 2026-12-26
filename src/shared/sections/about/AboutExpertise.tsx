@@ -1,4 +1,5 @@
 import { Reveal } from "./motion";
+import RevealText from "@/shared/effects/RevealText";
 import type { PointerEvent } from "react";
 import "./expertise-cards.css";
 
@@ -75,8 +76,10 @@ export default function AboutExpertise() {
         </div>
 
         <div className="about-expertise__intro">
-          <Reveal as="h2" className="about-heading">
-            Where web engineering, AI, and <span>automation</span> meet
+          <Reveal as="h2" className="about-heading reveal-text">
+            <RevealText>
+              Where web engineering, AI, and <span>automation</span> meet
+            </RevealText>
           </Reveal>
         </div>
 

@@ -64,6 +64,7 @@
 
 .s3-main-title {
     margin: 0;
+    font-family: var(--at-ff-heading, var(--at-ff-body, "DM Sans", sans-serif));
     color: #171717;
     font-size: clamp(46px, 6vw, 72px);
     font-weight: 600;

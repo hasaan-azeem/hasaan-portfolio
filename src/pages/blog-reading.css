@@ -164,7 +164,7 @@
   text-decoration: none;
 }
 
-.blog-post-content > :is(.blog-post-connect, .blog-post-recommendations, .blog-post-navigation) {
+.blog-post-content > :is(.blog-post-connect, .blog-post-navigation) {
   max-width: 1040px;
 }
 

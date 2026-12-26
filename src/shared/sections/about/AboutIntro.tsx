@@ -1,4 +1,5 @@
 import { Reveal } from "./motion";
+import RevealText from "@/shared/effects/RevealText";
 
 export default function AboutIntro() {
   return (
@@ -10,8 +11,8 @@ export default function AboutIntro() {
               <span className="about-intro__label">WHO I AM</span>
             </Reveal>
 
-            <Reveal as="h2" delay={100} className="about-intro__title">
-              Full Stack Software Engineer.
+            <Reveal as="h2" delay={100} className="about-intro__title reveal-text">
+              <RevealText>Full Stack Software Engineer.</RevealText>
             </Reveal>
 
             <Reveal delay={200}>

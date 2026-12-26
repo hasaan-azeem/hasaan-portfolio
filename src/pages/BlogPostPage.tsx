@@ -10,7 +10,7 @@ import { DEFAULT_SITE_URL } from "@/seo/siteConfig";
 import {
   formatBlogPostDate,
   getBlogPostBySlug,
-  getRelatedBlogPosts,
+  getPublishedBlogPosts,
   getBlogPostReadTime,
 } from "@/lib/blog";
 import "@/shared/elements/Breadcrumbs.css";
@@ -200,7 +200,10 @@ export default function BlogPostPage() {
 
   if (!post) return <NotFoundPage />;
 
-  const otherPosts = getRelatedBlogPosts(post);
+  const publishedPosts = getPublishedBlogPosts();
+  const postIndex = publishedPosts.findIndex(({ slug: postSlug }) => postSlug === post.slug);
+  const previousPost = publishedPosts[postIndex + 1];
+  const nextPost = postIndex > 0 ? publishedPosts[postIndex - 1] : undefined;
   const content = post.content.replace(/^#\s+[^\n]+\r?\n(?:\s*\r?\n)*/, "");
   const sections = readingSections(content);
 
@@ -300,56 +303,48 @@ export default function BlogPostPage() {
             </div>
           </section>
 
-          <section
-            className="blog-post-recommendations"
-            aria-labelledby="blog-post-recommendations-title"
-          >
-            <div className="blog-post-recommendations__heading">
-              <div>
-                <span>More to explore</span>
-                <h2 id="blog-post-recommendations-title">
-                  More articles for you
-                </h2>
-              </div>
-              <Link to="/blog">Explore all posts →</Link>
-            </div>
-
-            {otherPosts.length > 0 ? (
-              <div className="blog-grid blog-post-recommendations__grid">
-                {otherPosts.map((otherPost) => (
-                  <Link
-                    key={otherPost.slug}
-                    className="blog-card"
-                    to={`/blog/${otherPost.slug}`}
-                  >
-                    <div className="blog-card__art" aria-hidden="true">
-                      <img src={otherPost.cover} alt="" loading="lazy" />
-                    </div>
-                    <div className="blog-card__body">
-                      <span className="blog-card__category">
-                        {otherPost.category}
-                      </span>
-                      <h3>{otherPost.title}</h3>
-                      <p>{otherPost.excerpt}</p>
-                      <div className="blog-post-details">
-                        <time dateTime={otherPost.publishedAt}>
-                          {formatBlogPostDate(otherPost.publishedAt)}
-                        </time>
-                        <span>{getBlogPostReadTime(otherPost)}</span>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <p className="blog-empty">
-                More articles are on the way. Explore the blog to check back
-                soon.
-              </p>
-            )}
-          </section>
-
           <nav className="blog-post-navigation" aria-label="Blog navigation">
+            <div className="blog-post-navigation__posts">
+              {previousPost && (
+                <Link
+                  className="blog-post-navigation__link blog-post-navigation__link--previous"
+                  to={`/blog/${previousPost.slug}`}
+                  aria-label={`Read previous article: ${previousPost.title}`}
+                >
+                  <img
+                    src={previousPost.banner ?? previousPost.cover}
+                    alt=""
+                    loading="lazy"
+                  />
+                  <span className="blog-post-navigation__copy">
+                    <span className="blog-post-navigation__label">
+                      ← Read previous
+                    </span>
+                    <span className="blog-post-navigation__title">
+                      {previousPost.title}
+                    </span>
+                  </span>
+                </Link>
+              )}
+
+              {nextPost && (
+                <Link
+                  className="blog-post-navigation__link blog-post-navigation__link--next"
+                  to={`/blog/${nextPost.slug}`}
+                  aria-label={`Read next article: ${nextPost.title}`}
+                >
+                  <span className="blog-post-navigation__copy">
+                    <span className="blog-post-navigation__label">
+                      Read next →
+                    </span>
+                    <span className="blog-post-navigation__title">
+                      {nextPost.title}
+                    </span>
+                  </span>
+                  <img src={nextPost.banner ?? nextPost.cover} alt="" loading="lazy" />
+                </Link>
+              )}
+            </div>
             <Link className="blog-post-all" to="/blog">
               ← All posts
             </Link>

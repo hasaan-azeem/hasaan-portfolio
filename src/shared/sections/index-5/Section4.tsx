@@ -39,6 +39,7 @@ import {
     TbPlugConnected,
 } from "react-icons/tb";
 
+import RevealText from "@/shared/effects/RevealText";
 import "./Section4.css";
 
 type Skill = {
@@ -350,10 +351,12 @@ export default function Section4() {
             <div className="s4-container container">
                 <div className="s4-heading" data-s4-reveal>
                     <div className="s4-heading__content">
-                        <h2 className="s4-heading__title">
-                            The tools behind
-                            <br />
-                            <span>the solutions.</span>
+                        <h2 className="s4-heading__title reveal-text">
+                            <RevealText>
+                                The tools behind
+                                <br />
+                                <span>the solutions.</span>
+                            </RevealText>
                         </h2>
 
                         <p className="s4-heading__description">

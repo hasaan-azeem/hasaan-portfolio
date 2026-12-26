@@ -56,7 +56,7 @@
   color: var(--about-text);
 }
 
-.about-heading span {
+.about-heading > span:not(.split-word) {
   color: var(--about-accent);
 }
 

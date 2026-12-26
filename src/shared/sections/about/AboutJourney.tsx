@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import RevealText from "@/shared/effects/RevealText";
 import { Reveal } from "./motion";
 
 const milestones = [
@@ -41,8 +42,10 @@ export default function AboutJourney() {
         </div>
 
         <div className="about-journey__intro">
-          <Reveal as="h2" className="about-heading">
-            My <span>journey</span>
+          <Reveal as="h2" className="about-heading reveal-text">
+            <RevealText>
+              My <span>journey</span>
+            </RevealText>
           </Reveal>
 
           <Reveal delay={150}>

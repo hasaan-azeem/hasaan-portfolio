@@ -1,6 +1,7 @@
 
 import { BOOKING_URL } from "@/seo/site";
 import "./Section2.css";
+import RevealText from "@/shared/effects/RevealText";
 
 const APPROACH = [
     "Understand the business challenge before choosing the technology.",
@@ -59,9 +60,11 @@ export default function Section2() {
                     </div>
 
                     <div className="about-story__heading-wrap">
-                        <h2 id="about-story-title">
-                            I turn business challenges into
-                            <span> practical digital solutions.</span>
+                        <h2 id="about-story-title" className="reveal-text">
+                            <RevealText>
+                                I turn business challenges into{" "}
+                                <span>practical digital solutions.</span>
+                            </RevealText>
                         </h2>
 
                         <p className="about-story__intro-note">

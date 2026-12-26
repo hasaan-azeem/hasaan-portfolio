@@ -112,7 +112,7 @@ export default function Section3({
           </div>
 
           <div className="s3-projects-heading-row">
-            <h2 className="s3-main-title" id="projects-title">
+            <h2 className="s3-main-title reveal-text" id="projects-title">
               <RevealText>My portfolio</RevealText>
             </h2>
 

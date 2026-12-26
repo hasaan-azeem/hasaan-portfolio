@@ -76,13 +76,14 @@
 .about-story__heading-wrap h2 {
     max-width: 900px;
     margin: 0;
+    font-family: var(--at-ff-heading, var(--at-ff-body, "DM Sans", sans-serif));
     font-size: clamp(36px, 4.6vw, 68px);
     font-weight: 500;
     line-height: 1.04;
     letter-spacing: -0.03em;
 }
 
-.about-story__heading-wrap h2 span {
+.about-story__heading-wrap h2 > span:not(.split-word) {
     color: #F0440E;
 }
 

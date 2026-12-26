@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import SocialLinks from "@/shared/elements/SocialLinks";
 import "./AboutFaq.css";
+import RevealText from "@/shared/effects/RevealText";
 
 // Visible Q&A: "a" is used for FAQPage structured data.
 // "body" is rendered in the visible accordion.
@@ -110,10 +111,12 @@ export default function AboutFaq() {
                 <p className="about-faq__eyebrow">Profile</p>
 
                 <h2
-                    className="about-faq__title"
+                    className="about-faq__title reveal-text"
                     id="about-faq-title"
                 >
+                    <RevealText>
                     About Hasaan Azeem
+                    </RevealText>
                 </h2>
 
                 <div className="about-faq__list">

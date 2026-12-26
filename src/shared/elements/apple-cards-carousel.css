@@ -185,6 +185,7 @@
 
 .latest-blog-section__header h2 {
   margin: 0;
+  font-family: var(--at-ff-heading, var(--at-ff-body, "DM Sans", sans-serif));
   font-size: clamp(32px, 5vw, 64px);
   line-height: 1.1;
   letter-spacing: -0.03em;

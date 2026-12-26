@@ -86,9 +86,11 @@ export default function Section6() {
         <div className="row g-4 align-items-end pb-60">
           <div className="col-xxl-7 col-lg-9">
             <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-              <span className="text-uppercase text-white">
-                <span className="text-1">My Journey</span>
-                <span className="text-2">My Journey</span>
+              <span className="text-uppercase text-white reveal-text">
+                <RevealText>
+                  <span className="text-1">My Journey</span>
+                  <span className="text-2">My Journey</span>
+                </RevealText>
               </span>
               <i>
                 {ARROW_SVG}

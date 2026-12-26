@@ -1,4 +1,5 @@
 import { Counter, Reveal } from "./motion";
+import RevealText from "@/shared/effects/RevealText";
 
 /* Edit these numbers so they always match your real work */
 const figures = [
@@ -30,8 +31,10 @@ export default function AboutFigures() {
         </div>
 
         <div className="about-figures__grid">
-          <Reveal as="h2" className="about-heading about-figures__title">
-            Figures that tell a <span>story</span>
+          <Reveal as="h2" className="about-heading about-figures__title reveal-text">
+            <RevealText>
+              Figures that tell a <span>story</span>
+            </RevealText>
           </Reveal>
 
           <div className="about-figures__list">

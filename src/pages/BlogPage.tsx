@@ -11,6 +11,7 @@ import {
 import type { BlogPost, BlogCategory } from "@/types/blog";
 import Breadcrumbs from "@/shared/elements/Breadcrumbs";
 import "@/shared/elements/Breadcrumbs.css";
+import RevealText from "@/shared/effects/RevealText";
 import SocialLinks from "@/shared/elements/SocialLinks";
 import "./blog.css";
 
@@ -52,7 +53,9 @@ export default function BlogPage() {
               <Breadcrumbs current="Blog" />
             </div>
 
-            <h1 id="blog-title">Software, AI &amp; Business</h1>
+            <h1 id="blog-title" className="reveal-text">
+              <RevealText>Software, AI &amp; Business</RevealText>
+            </h1>
 
             <p className="blog-hero__description">
               Practical ideas for building useful web applications, business

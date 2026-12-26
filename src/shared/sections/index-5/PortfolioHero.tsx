@@ -1,5 +1,7 @@
 import Breadcrumbs from "@/shared/elements/Breadcrumbs";
 import "@/shared/elements/Breadcrumbs.css";
+import RevealText from "@/shared/effects/RevealText";
+import SocialLinks from "@/shared/elements/SocialLinks";
 import "./PortfolioHero.css";
 
 export default function PortfolioHero() {
@@ -11,9 +13,11 @@ export default function PortfolioHero() {
         </div>
 
         <div className="portfolio-hero__content">
-          <h1 id="portfolio-hero-title">
-            Digital work for businesses{" "}
-            <span>ready for what&apos;s next.</span>
+          <h1 id="portfolio-hero-title" className="reveal-text">
+            <RevealText>
+              Digital work for businesses{" "}
+              <span>ready for what&apos;s next.</span>
+            </RevealText>
           </h1>
 
           <div className="portfolio-hero__intro">
@@ -22,6 +26,11 @@ export default function PortfolioHero() {
               AI experiences designed to solve real-world challenges.
             </p>
           </div>
+
+          <SocialLinks
+            variant="labeled"
+            className="portfolio-hero__socials"
+          />
         </div>
       </div>
     </section>

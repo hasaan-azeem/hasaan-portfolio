@@ -78,7 +78,7 @@
     letter-spacing: -0.03em;
 }
 
-.s4-heading__title span {
+.s4-heading__title span:not(.split-word) {
     color: var(--s4-accent);
 }
 

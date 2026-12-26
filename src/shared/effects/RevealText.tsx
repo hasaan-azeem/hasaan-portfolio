@@ -1,4 +1,4 @@
-import { Children, isValidElement, ReactNode } from "react";
+import { Children, cloneElement, isValidElement, ReactNode } from "react";
 
 /**
  * Renders text by word and by character: each word is wrapped in a span so
@@ -54,13 +54,14 @@ export default function RevealText({ children }: { children: ReactNode }) {
         out.push(<br key={`${keyPrefix}-${keyStart.current++}`} />);
         return;
       }
-      if (isValidElement(child)) {
-        const nestedChildren = (child.props as { children?: ReactNode }).children;
+      if (isValidElement<{ children?: ReactNode }>(child)) {
+        const nestedChildren = child.props.children;
         if (nestedChildren != null) {
           out.push(
-            <span key={`${keyPrefix}-${keyStart.current++}`} style={{ display: "inline-block" }}>
-              {renderContent(nestedChildren, `${keyPrefix}-${keyStart.current}`)}
-            </span>,
+            cloneElement(child, {
+              key: `${keyPrefix}-${keyStart.current++}`,
+              children: renderContent(nestedChildren, `${keyPrefix}-${keyStart.current}`),
+            }),
           );
           return;
         }
