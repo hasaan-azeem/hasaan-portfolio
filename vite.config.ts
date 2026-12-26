@@ -216,9 +216,9 @@ Sitemap: ${siteUrl}/sitemap.xml
 
 - LinkedIn: https://www.linkedin.com/in/hasaan-azeem/
 - GitHub: https://github.com/hasaan-azeem
-- YouTube: https://www.youtube.com/@hasaan_azeem
+- YouTube: https://www.youtube.com/@Hasaan-azeem
 - X: https://x.com/hasaanazeem
-- Instagram: https://www.instagram.com/autophile03/
+- Instagram: https://www.instagram.com/autophilo_03/
 
 ## Contact
 
