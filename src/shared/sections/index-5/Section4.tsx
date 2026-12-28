@@ -355,7 +355,7 @@ export default function Section4() {
                             <RevealText>
                                 The tools behind
                                 <br />
-                                <span>the solutions.</span>
+                                <span className="s4-heading__accent">the solutions.</span>
                             </RevealText>
                         </h2>
 
