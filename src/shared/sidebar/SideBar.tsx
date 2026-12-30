@@ -91,7 +91,14 @@ export default function SideBar({ hamburgerOpen, onClose }: SideBarProps) {
       />
 
       {/* at-offcanvas-2-area */}
-      <div className={`at-offcanvas-2-area ${hamburgerOpen ? "menu-open" : ""}`} aria-hidden={!hamburgerOpen}>
+      <div
+        id="site-mobile-menu"
+        className={`at-offcanvas-2-area ${hamburgerOpen ? "menu-open" : ""}`}
+        aria-hidden={!hamburgerOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+      >
         <div className="offcanvas-bg" />
         <div className="at-offcanvas-2-wrapper offcanvas-menu sidebar-left">
           <div className="at-offcanvas-2-left">

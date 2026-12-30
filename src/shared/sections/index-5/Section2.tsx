@@ -62,15 +62,10 @@ export default function Section2() {
                     <div className="about-story__heading-wrap">
                         <h2 id="about-story-title" className="reveal-text">
                             <RevealText>
-                                I turn business challenges into{" "}
-                                <span>practical digital solutions.</span>
+                                I help startups and businesses grow through{" "}
+                                <span>custom solutions and AI systems.</span>
                             </RevealText>
                         </h2>
-
-                        <p className="about-story__intro-note">
-                            Engineering mindset. Business-first thinking.
-                            Technology that delivers real value.
-                        </p>
                     </div>
 
                 </div>

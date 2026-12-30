@@ -18,6 +18,7 @@ type HeaderHandlers = {
   onOpenSearch?: () => void;
   onToggleSidebar?: () => void;
   onOpenHamburgerMenu?: () => void;
+  hamburgerOpen?: boolean;
   style?: string;
 };
 
@@ -172,6 +173,7 @@ export default function MainLayout({
         onOpenSearch={handlers.openSearch}
         onToggleSidebar={handlers.toggleSidebar}
         onOpenHamburgerMenu={handlers.openHamburgerMenu}
+        hamburgerOpen={hamburgerMenuOpen}
       />
       <SideBar hamburgerOpen={hamburgerMenuOpen} onClose={handlers.closeAllMenus} />
 

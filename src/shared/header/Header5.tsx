@@ -3,13 +3,19 @@ import Logo from "@/shared/Logo";
 import { useLocation } from "react-router-dom";
 import "./header-hero.css";
 
-export default function Header5({ onOpenHamburgerMenu }: { onOpenHamburgerMenu?: () => void }) {
+export default function Header5({
+    onOpenHamburgerMenu,
+    hamburgerOpen = false,
+}: {
+    onOpenHamburgerMenu?: () => void;
+    hamburgerOpen?: boolean;
+}) {
     // On the home page the header floats transparent over the full-screen hero
     const overHero = useLocation().pathname === "/";
     return (
         <>
             <header className={overHero ? "hdr-hero" : undefined}>
-                <div className={`container-1136 at-header-spacing ${overHero ? "hdr-hero__bar" : "bg-neutral-0 border-100"} rounded-4 mt-3 mx-xxl-auto mx-lg-3 mx-2 p-relative z-index-10`}>
+                <div className={`container-1136 at-header-spacing ${overHero ? "hdr-hero__bar" : "bg-neutral-0 border-100"} rounded-4 mt-3 p-relative z-index-10`}>
                     <div className="container">
                         <div className="row align-items-center">
                             <div className="col-xl-3 col-6">
@@ -38,6 +44,8 @@ export default function Header5({ onOpenHamburgerMenu }: { onOpenHamburgerMenu?:
                     type="button"
                     className="hamburger-open-btn hamburger-sticky-menu"
                     aria-label="Menu"
+                    aria-expanded={hamburgerOpen}
+                    aria-controls="site-mobile-menu"
                     onClick={onOpenHamburgerMenu}
                 >
                     <span>MENU</span>
