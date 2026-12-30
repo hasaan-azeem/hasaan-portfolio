@@ -21,6 +21,9 @@ const PAGE_SOURCES: Record<string, string> = {
   "/contact": "src/pages/ContactPage.tsx",
   "/privacy": "src/pages/PrivacyPage.tsx",
   "/terms": "src/pages/TermsPage.tsx",
+  "/projects/webxguard": "src/shared/sections/projects/projectsData.ts",
+  "/projects/nordvia": "src/shared/sections/projects/projectsData.ts",
+  "/projects/nexora": "src/shared/sections/projects/projectsData.ts",
 };
 
 function readPublishedBlogPosts() {
@@ -78,23 +81,20 @@ function pageDates() {
 
 const SITEMAP_PATHS: Array<{
   path: string;
-  priority: string;
   modified?: string;
 }> = [
-  { path: "/", priority: "1.0" },
-  { path: "/portfolio", priority: "0.9" },
-  { path: "/blog", priority: "0.8" },
-  { path: "/about", priority: "0.8" },
-  { path: "/contact", priority: "0.6" },
-  { path: "/privacy", priority: "0.3" },
-  { path: "/terms", priority: "0.3" },
+  { path: "/" },
+  { path: "/portfolio" },
+  { path: "/blog" },
+  { path: "/about" },
+  { path: "/contact" },
+  { path: "/privacy" },
+  { path: "/terms" },
   ...PROJECTS.map((project) => ({
     path: `/projects/${project.slug}`,
-    priority: "0.7",
   })),
   ...readPublishedBlogPosts().map((post) => ({
     path: `/blog/${post.slug}`,
-    priority: "0.6",
     modified: post.updatedAt ?? post.publishedAt,
   })),
 ];
@@ -134,7 +134,6 @@ function seoFiles(
   <url>
     <loc>${siteUrl}${p.path === "/" ? "/" : p.path}</loc>
     ${p.modified ?? dates[p.path]?.modified ? `<lastmod>${p.modified ?? dates[p.path].modified}</lastmod>` : ""}
-    <priority>${p.priority}</priority>
   </url>`
       ).join("\n");
 
@@ -255,6 +254,9 @@ export default defineConfig(({ mode }) => {
             react: ["react", "react-dom", "react-router-dom"],
             gsap: ["gsap"],
             swiper: ["swiper"],
+            markdown: ["react-markdown", "remark-gfm", "rehype-highlight"],
+            motion: ["motion"],
+            three: ["three", "@react-three/fiber"],
           },
         },
       },

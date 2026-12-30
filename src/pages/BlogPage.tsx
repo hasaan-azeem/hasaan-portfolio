@@ -95,7 +95,12 @@ export default function BlogPage() {
                   aria-label={`Read featured article: ${featuredPost.title}`}
                 >
                   <div className="blog-featured__art" aria-hidden="true">
-                    <img src={featuredPost.banner ?? featuredPost.cover} alt="" />
+                    <img
+                      src={featuredPost.banner ?? featuredPost.cover}
+                      alt={`${featuredPost.title} article cover`}
+                      width={1200}
+                      height={675}
+                    />
                     <span className="blog-featured__art-label">
                       HASAAN AZEEM / FIELD NOTES
                     </span>
@@ -121,7 +126,14 @@ export default function BlogPage() {
                         aria-label={`Read article: ${post.title}`}
                       >
                         <div className="blog-card__art" aria-hidden="true">
-                          <img src={post.cover} alt="" loading="lazy" />
+                          <img
+                            src={post.cover}
+                            alt={`${post.title} article cover`}
+                            width={900}
+                            height={506}
+                            loading="lazy"
+                            decoding="async"
+                          />
                         </div>
                         <div className="blog-card__body">
                           <span className="blog-card__category">{post.category}</span>

@@ -67,7 +67,14 @@ export default function AppleCardsCarousel({ posts }: { posts: BlogPost[] }) {
             aria-haspopup="dialog"
             whileHover={reducedMotion ? undefined : { y: -4 }}
           >
-            <img src={post.cover} alt="" loading="lazy" />
+            <img
+              src={post.cover}
+              alt={`${post.title} article cover`}
+              width={900}
+              height={506}
+              loading="lazy"
+              decoding="async"
+            />
             <span className="apple-blog-card__shade" />
             <span className="apple-blog-card__text">
               <span>{post.category}</span>
@@ -108,7 +115,14 @@ export default function AppleCardsCarousel({ posts }: { posts: BlogPost[] }) {
             <p className="apple-blog-dialog__meta">
               {formatBlogPostDate(selected.publishedAt)} · {getBlogPostReadTime(selected)}
             </p>
-            <img src={selected.banner ?? selected.cover} alt="" />
+            <img
+              src={selected.banner ?? selected.cover}
+              alt={`${selected.title} article preview`}
+              width={1200}
+              height={675}
+              loading="lazy"
+              decoding="async"
+            />
             <p>{selected.excerpt}</p>
             <Link to={`/blog/${selected.slug}`} onClick={() => dialog.current?.close()}>
               Read article →

@@ -20,7 +20,7 @@
       content="index, follow, max-image-preview:large"
     />
 
-    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <link rel="canonical" href="https://www.hasaanbuilds.online/" />
 
     <!-- Search Engine Verification -->
     <meta
@@ -38,7 +38,7 @@
     <meta property="og:site_name" content="Hasaan Azeem" />
     <meta property="og:locale" content="en_US" />
 
-    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:url" content="https://www.hasaanbuilds.online/" />
 
     <meta
       property="og:title"
@@ -52,7 +52,7 @@
 
     <meta
       property="og:image"
-      content="%VITE_SITE_URL%/og-image.jpg"
+      content="https://www.hasaanbuilds.online/og-image.jpg"
     />
 
     <meta property="og:image:width" content="1200" />
@@ -79,7 +79,7 @@
 
     <meta
       name="twitter:image"
-      content="%VITE_SITE_URL%/og-image.jpg"
+      content="https://www.hasaanbuilds.online/og-image.jpg"
     />
 
     <!-- Favicons -->
@@ -117,6 +117,13 @@
       href="https://fonts.gstatic.com"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/assets/imgs/pages/webp-images/hero.webp"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap"
@@ -149,7 +156,7 @@
     <link rel="stylesheet" href="/assets/css/sticky-cards.css" />
 
     <!-- Theme Initialization -->
-    <script src="/scripts/theme-init.js"></script>
+    <script src="/scripts/theme-init.js" defer></script>
   </head>
 
   <body class="at-magic-cursor">

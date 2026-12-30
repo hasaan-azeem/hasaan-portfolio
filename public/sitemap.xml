@@ -1,114 +1,23 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
->
-
-  <!-- Homepage -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/</loc>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/webp-images/hero.webp</image:loc>
-    </image:image>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/hasaan_bento.webp</image:loc>
-    </image:image>
-  </url>
-
-  <!-- Portfolio -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/portfolio</loc>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/webp-images/webxguard.webp</image:loc>
-    </image:image>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/webp-images/nordvia.webp</image:loc>
-    </image:image>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/webp-images/nexora.webp</image:loc>
-    </image:image>
-  </url>
-
-  <!-- Blog -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/blog</loc>
-  </url>
-
-  <!-- About -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/about</loc>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/hero.webp</image:loc>
-    </image:image>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/hasaan_bento.webp</image:loc>
-    </image:image>
-  </url>
-
-  <!-- Contact -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/contact</loc>
-  </url>
-
-  <!-- Legal Pages -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/privacy</loc>
-  </url>
-
-  <url>
-    <loc>https://www.hasaanbuilds.online/terms</loc>
-  </url>
-
-  <!-- WebXGuard -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/projects/webxguard</loc>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/webp-images/webxguard.webp</image:loc>
-    </image:image>
-  </url>
-
-  <!-- Nordvia -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/projects/nordvia</loc>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/webp-images/nordvia.webp</image:loc>
-    </image:image>
-  </url>
-
-  <!-- Nexora -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/projects/nexora</loc>
-
-    <image:image>
-      <image:loc>https://www.hasaanbuilds.online/assets/imgs/pages/webp-images/nexora.webp</image:loc>
-    </image:image>
-  </url>
-
-  <!-- Blog Articles -->
-  <url>
-    <loc>https://www.hasaanbuilds.online/blog/start-with-the-problem</loc>
-  </url>
-
-  <url>
-    <loc>https://www.hasaanbuilds.online/blog/where-ai-automation-fits</loc>
-  </url>
-
-  <url>
-    <loc>https://www.hasaanbuilds.online/blog/make-the-next-step-obvious</loc>
-  </url>
-
-  <url>
-    <loc>https://www.hasaanbuilds.online/blog/design-around-real-workflows</loc>
-  </url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.hasaanbuilds.online/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/portfolio</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/about</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/contact</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/privacy</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/terms</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/projects/webxguard</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/projects/nordvia</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/projects/nexora</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/ai-knowledge-assistants</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/design-around-real-workflows</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/designing-useful-apis</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/human-review-for-ai</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/make-the-next-step-obvious</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/nexora-modular-erp</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/nordvia-b2b-website</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/react-performance-basics</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/start-with-the-problem</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.hasaanbuilds.online/blog/where-ai-automation-fits</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

@@ -179,6 +179,8 @@ const markdownComponents: Components = {
       <img
         src={src}
         alt={alt ?? ""}
+        width={800}
+        height={450}
         loading="lazy"
         decoding="async"
         {...props}
@@ -251,7 +253,15 @@ export default function BlogPostPage() {
             </nav>
 
             <div className={`blog-post-content__art${post.banner ? "" : " blog-post-content__art--cover"}`}>
-              <img src={post.banner ?? post.cover} alt="" fetchPriority="high" />
+              <img
+                src={post.banner ?? post.cover}
+                alt={`${post.title} article banner`}
+                width={1200}
+                height={675}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
             </div>
 
             <header className="blog-post-header">
@@ -313,8 +323,11 @@ export default function BlogPostPage() {
                 >
                   <img
                     src={previousPost.banner ?? previousPost.cover}
-                    alt=""
+                    alt={`${previousPost.title} article cover`}
+                    width={900}
+                    height={506}
                     loading="lazy"
+                    decoding="async"
                   />
                   <span className="blog-post-navigation__copy">
                     <span className="blog-post-navigation__label">
@@ -341,7 +354,14 @@ export default function BlogPostPage() {
                       {nextPost.title}
                     </span>
                   </span>
-                  <img src={nextPost.banner ?? nextPost.cover} alt="" loading="lazy" />
+                  <img
+                    src={nextPost.banner ?? nextPost.cover}
+                    alt={`${nextPost.title} article cover`}
+                    width={900}
+                    height={506}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </Link>
               )}
             </div>
